@@ -1,0 +1,21 @@
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ cat results/summary-table.txt
+Формат     Байт Сжатие% Создание Распаковка SHA-256  Ссылка Права
+[32mtar            12400640   101.23       0.00       0.01 OK 226/226 Да       640       [0m
+[32mtar.gz         10558683    86.19       0.37       0.07 OK 226/226 Да       640       [0m
+[32mtar.bz2        10567790    86.26       1.71       0.81 OK 226/226 Да       640       [0m
+[32mtar.xz         10505468    85.76       3.74       0.04 OK 226/226 Да       640       [0m
+[32mzip            10644366    86.89       0.33       0.08 OK 226/226 Нет     640       [0m
+[32mtar.zst        10514109    85.83       0.02       0.02 OK 226/226 Да       640       [0m
+
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ cat results/compression-ratio.csv
+Архив;Размер_байт;Коэффициент_сжатия_процентов
+test-data.tar;12400640;101.23
+test-data.tar.bz2;10567790;86.26
+test-data.tar.gz;10558683;86.19
+test-data.tar.xz;10505468;85.76
+test-data.tar.zst;10514109;85.83
+test-data.zip;10644366;86.89
+
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ cat results/time-create-xz.txt
+Формат: tar.xz
+Создание: 3.74 с

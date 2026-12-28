@@ -1,0 +1,34 @@
+$ sudo -u snd bash -lc "docker compose ps"
+NAME       IMAGE          COMMAND                  SERVICE   CREATED          STATUS          PORTS
+oc-db      mariadb:10.6   "docker-entrypoint.s…"   db        54 seconds ago   Up 53 seconds   3306/tcp
+oc-nginx   nginx:alpine   "/docker-entrypoint.…"   web       54 seconds ago   Up 13 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+oc-php     compose-php    "docker-php-entrypoi…"   php       54 seconds ago   Up 53 seconds   9000/tcp
+$ sudo -u snd bash -lc "docker exec oc-nginx nginx -t"
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+$ sudo -u snd bash -lc "docker logs --tail 15 oc-nginx"
+2026/12/27 08:47:27 [notice] 1#1: start worker processes
+2026/12/27 08:47:27 [notice] 1#1: start worker process 21
+2026/12/27 08:47:27 [notice] 1#1: start worker process 22
+2026/12/27 08:47:27 [notice] 1#1: start worker process 23
+2026/12/27 08:47:27 [notice] 1#1: start worker process 24
+172.18.0.1 - - [27/Dec/2026:08:47:29 +0000] "GET / HTTP/1.1" 302 5 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:29 +0000] "GET / HTTP/1.1" 302 5 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:29 +0000] "GET /index.php/login HTTP/1.1" 200 10379 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:29 +0000] "HEAD /.well-known/caldav HTTP/1.1" 302 0 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:40 +0000] "GET / HTTP/1.1" 302 5 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:40 +0000] "GET / HTTP/1.1" 302 5 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:40 +0000] "GET /index.php/login HTTP/1.1" 200 10379 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:40 +0000] "HEAD /.well-known/caldav HTTP/1.1" 302 0 "-" "curl/8.24.0" "-"
+172.18.0.1 - - [27/Dec/2026:08:47:40 +0000] "HEAD /.well-known/carddav HTTP/1.1" 302 0 "-" "curl/8.24.0" "-"
+172.18.0.1 - admin [27/Dec/2026:08:47:41 +0000] "PROPFIND /remote.php/dav/files/admin/ HTTP/1.1" 207 1847 "-" "curl/8.24.0" "-"
+$ sudo -u snd bash -lc "docker exec -u www-data oc-php php occ status"
+The process control (PCNTL) extensions are required in case you want to interrupt long running commands - see http://php.net/manual/en/book.pcntl.php
+  - installed: true
+  - first_install_version: 10.13.2.3
+  - version: 10.13.2.3
+  - versionstring: 10.13.2
+  - edition: Community
+$ sudo -u snd bash -lc "docker exec -u www-data oc-php php occ user:list"
+The process control (PCNTL) extensions are required in case you want to interrupt long running commands - see http://php.net/manual/en/book.pcntl.php
+  - admin: admin

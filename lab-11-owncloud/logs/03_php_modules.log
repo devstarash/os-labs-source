@@ -1,0 +1,12 @@
+PHP 7.4.33 (cli) (built: Nov 15 2022 03:43:02) ( NTS )
+bz2
+curl
+exif
+gd
+intl
+mbstring
+pdo_mysql
+pdo_pgsql
+pgsql
+xml
+zip

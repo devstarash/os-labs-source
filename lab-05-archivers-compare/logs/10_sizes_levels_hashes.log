@@ -1,0 +1,22 @@
+=== размеры базовых архивов в байтах ===
+/home/snd/archive-lab/archives/test-data.tar;12400640
+/home/snd/archive-lab/archives/test-data.tar.bz2;10567790
+/home/snd/archive-lab/archives/test-data.tar.gz;10558683
+/home/snd/archive-lab/archives/test-data.tar.xz;10505468
+/home/snd/archive-lab/archives/test-data.tar.zst;10514109
+/home/snd/archive-lab/archives/test-data.zip;10644366
+=== размеры уровней в байтах ===
+/home/snd/archive-lab/archives/test-data-fast.tar.gz;10567615
+/home/snd/archive-lab/archives/test-data-fast.tar.xz;10501624
+/home/snd/archive-lab/archives/test-data-fast.tar.zst;10515375
+/home/snd/archive-lab/archives/test-data-max.tar.gz;10554299
+/home/snd/archive-lab/archives/test-data-max.tar.xz;10505472
+/home/snd/archive-lab/archives/test-data-max.tar.zst;10508844
+=== sha256 защищённого zip и архивов ===
+c399a26a681c9b3fe5fc392a949065d6e787657f593a71f8b5844ae60509349e  /home/snd/archive-lab/archives/documents-protected.zip
+8ea523c2dd30e858dced18aad94872f44baaef5337f467d3129bfa69c165614f  /home/snd/archive-lab/archives/test-data.tar
+29466dec49f445a4312edf91499c2f74bcc059b1d8932274d57741fbff8b2a70  /home/snd/archive-lab/archives/test-data.tar.bz2
+fb4982bc4541f56d663c7492d86729bef6c2b6ef03fe246448fbafa2e278cfad  /home/snd/archive-lab/archives/test-data.tar.gz
+8f248f7c29b4298a036f5e1b46a6167b7501682890c56ce05e621bb92d0f2119  /home/snd/archive-lab/archives/test-data.tar.xz
+eff9e69446ee57d3fe229305f7fc37a8da30f87631c0eab015113db12ef90309  /home/snd/archive-lab/archives/test-data.tar.zst
+588044a0b7d09086c5c41c273308a2ff76764c534ff8141babe1afc21b890dc6  /home/snd/archive-lab/archives/test-data.zip

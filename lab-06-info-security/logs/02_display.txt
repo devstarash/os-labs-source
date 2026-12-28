@@ -1,0 +1,34 @@
+min=disabled,disabled,12,12,12
+enforce=everyone
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ echo "Kolokol2026" | pwqcheck -1 config=/etc/passwdqc.conf
+[31mBad passphrase (too short)[0m
+[31mrc=1[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ echo "Kolokol-2026-Zima" | pwqcheck -1 config=/etc/passwdqc.conf
+[32mOK[0m
+rc=0
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ echo "Kolokolchik2026" | pwqcheck -1 config=/etc/passwdqc.conf
+[31mBad passphrase (not enough different characters or classes)[0m
+[31mrc=1[0m
+[31mEnter new password: Weak password: too short.[0m
+Try again.
+[31mEnter new password: Weak password: too short.[0m
+Try again.
+Enter new password: passwd: Authentication token manipulation error.
+[31mrc=1[0m
+[32mEnter new password: Re-type new password: passwd: all authentication tokens updated successfully.[0m
+rc=0
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ groupadd pw_users; usermod -aG pw_users ivanov petrov smirnov; install -Dm0660 -gpw_users /dev/null /etc/security/opasswd; chgrp pw_users /etc/security && chmod g+w /etc/security; ls -l /etc/security/opasswd
+drwxrwxr-x 7 root pw_users 4096 дек 27 11:55 /etc/security
+-rw-rw---- 1 root pw_users 0 дек 27 11:55 /etc/security/opasswd
+password	required	pam_passwdqc.so config=/etc/passwdqc.conf
+password	[success=1 default=ignore]	pam_succeed_if.so quiet user notingroup pw_users uid ne 0
+password	required	pam_pwhistory.so use_authtok enforce_for_root remember=5 retry=3
+password	required	pam_tcb.so use_authtok shadow fork nullok write_to=tcb prefix=$gy$ count=8
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ passwd ivanov  P2->P3 (Tretiy-2026-Zima)
+[32mEnter new password: Re-type new password: passwd: all authentication tokens updated successfully.[0m
+rc=0
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ passwd ivanov  P3->P4 (Chetvertyy-2026-Zima)
+[32mEnter new password: Re-type new password: passwd: all authentication tokens updated successfully.[0m
+rc=0
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ passwd ivanov  попытка вернуть P2 (Novyy-2026-Zima)
+[31mEnter new password: Re-type new password: Password has been already used. Choose another.[0m

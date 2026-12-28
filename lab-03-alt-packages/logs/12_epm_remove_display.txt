@@ -1,0 +1,9 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ epm remove naps2
+ # rpm -ev naps2
+Подготовка пакетов...
+naps2-100:8.6.1-epm1.repacked.2.aarch64
+Running /usr/lib/rpm/posttrans-filetriggers
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -q naps2
+пакет naps2 не установлен
+[33m[exit=1][0m

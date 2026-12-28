@@ -1,0 +1,11 @@
+$ bash -c 'printf "OUT\n"; printf "ERR\n" >&2' > both.txt 2>&1
+$ cat both.txt
+OUT
+ERR
+$ { bash -c 'printf "OUT\n"; printf "ERR\n" >&2' 2>&1 > only-out.txt; } 2> only-out.err.log
+ERR
+$ echo "only-out.txt:"; cat only-out.txt
+only-out.txt:
+OUT
+$ echo "only-out.err.log (ERR ушёл в терминал):"; cat only-out.err.log
+only-out.err.log (ERR ушёл в терминал):

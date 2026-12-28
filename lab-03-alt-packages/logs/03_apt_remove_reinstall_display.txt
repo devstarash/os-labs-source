@@ -1,0 +1,32 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -q neofetch
+пакет neofetch не установлен
+[33m[exit=1][0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ printf "y\n" | sudo apt-get install neofetch
+Чтение списков пакетов...
+Построение дерева зависимостей...
+Следующие НОВЫЕ пакеты будут установлены:
+  neofetch
+0 будет обновлено, 1 новых установлено, 0 пакетов будет удалено и 559 не будет обновлено.
+Необходимо получить 0B/83,9kB архивов.
+После распаковки потребуется дополнительно 349kB дискового пространства.
+Совершаем изменения...
+Подготовка...                           ################################# [100%]
+Обновление / установка...
+1: neofetch-7.1.0-alt5                  ################################# [100%]
+Завершено.
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -q neofetch
+neofetch-7.1.0-alt5.noarch
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ neofetch --stdout --no_config | head -12
+snd@host-4 
+---------- 
+OS: ALT Workstation 11.2 (Prometheus) aarch64 
+Host: QEMU Virtual Machine virt-10.0 
+Kernel: 6.12.94-6.12-alt1 
+Uptime: 22 mins 
+Packages: 2100 (rpm) 
+Shell: bash 5.2.37 
+Resolution: 1280x800 
+DE: GNOME 48.5 
+WM: Mutter 
+WM Theme: Adwaita 

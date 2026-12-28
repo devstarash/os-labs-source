@@ -1,0 +1,25 @@
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ bash -n work.sh
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ bash work.sh
+До export: нет
+После export: локальная
+status=7
+failure.err: Ошибка подключения
+Проверка завершена
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "result.txt:"; cat result.txt
+result.txt:
+узел А\data
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "out.txt:"; cat out.txt
+out.txt:
+готово
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "err.txt:"; cat err.txt
+err.txt:
+диагностика
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "failure.err:"; cat failure.err
+failure.err:
+Ошибка подключения
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ od -An -tx1 -c result.txt | head -3
+  d1  83  d0  b7  d0  b5  d0  bb  20  d0  90  5c  64  61  74  61
+ 321 203 320 267 320 265 320 273     320 220   \   d   a   t   a
+  0a

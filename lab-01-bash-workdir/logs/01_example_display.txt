@@ -1,0 +1,16 @@
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ cd ~/bash-dpo/lab-01
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ bash example.sh
+Каталог: /home/snd/bash-dpo/lab-01
+Обычных файлов: 2
+Копия совпадает с оригиналом
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ find project -type f -print
+project/data/список узлов.txt
+project/reports/copy.txt
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ cmp -- "project/data/список узлов.txt" "project/reports/copy.txt"; echo "cmp=$?"
+cmp=0
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ find project -type d -print | sort
+project
+project/data
+project/reports
+project/src

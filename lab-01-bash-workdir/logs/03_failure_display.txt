@@ -1,0 +1,13 @@
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ rm project/reports/copy.txt; chmod 500 project/reports   # имитация отсутствующей копии и запрета записи
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ bash work.sh; echo "exit=$?"
+cp: невозможно создать обычный файл 'project/reports/copy.txt': Отказано в доступе
+[1;31mОШИБКА: не удалось создать копию copy.txt[0m
+[33mexit=1[0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ chmod 700 project/reports
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ bash work.sh   # восстановление после отказа
+Каталог: /home/snd/bash-dpo/lab-01
+Обычных файлов: 4
+Пара 1 (список узлов.txt): Копия совпадает с оригиналом
+Пара 2 (список серверов 2.txt): Копия совпадает с оригиналом
+Проверено пар: 2
+[33mexit=0[0m

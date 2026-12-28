@@ -1,0 +1,23 @@
+$ rpm -q docker-engine docker-compose docker-cli containerd
+docker-engine-29.10.1-alt1.aarch64
+docker-compose-5.8.1-alt1.aarch64
+docker-cli-29.10.1-alt1.aarch64
+containerd-2.4.3-alt1.aarch64
+$ docker --version; docker compose version
+Docker version 29.10.1, build c48360f
+Docker Compose version 5.8.1
+$ sudo systemctl status docker --no-pager | head -12
+● docker.service - Docker Application Container Engine
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: disabled)
+     Active: active (running) since Sun 2026-12-27 11:34:05 MSK; 1min 26s ago
+ Invocation: 4c3e20afc5cb490ea1e20ea6b90d9442
+TriggeredBy: ● docker.socket
+       Docs: https://docs.docker.com
+   Main PID: 84328 (dockerd)
+      Tasks: 12
+     Memory: 281.3M (peak: 309M)
+        CPU: 7.366s
+     CGroup: /system.slice/docker.service
+             └─84328 /usr/bin/dockerd --containerd /run/containerd/containerd.sock --exec-opt native.cgroupdriver=systemd
+$ cat /etc/group | grep docker
+docker:x:945:snd

@@ -1,0 +1,16 @@
+=== исходный symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+=== restore/tar symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/tar/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/tar/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== restore/zip symlink ===
+-rw-r--r-- 1 snd snd 413 дек 27 11:21 restore/zip/source/nested/link-to-document_1.txt
+restore/zip/source/nested/link-to-document_1.txt: Unicode text, UTF-8 text
+=== private.txt права ===
+-rw-r----- 1 snd snd 69 дек 27 11:22 source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/tar/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/zip/source/documents/private.txt
+=== scripts/*.sh права ===
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ ls -l restore/tar/source/scripts/ (как в source)
+-rwxr-xr-x 1 snd snd 77 backup.sh
+-rwxr-xr-x 1 snd snd 48 check-network.sh

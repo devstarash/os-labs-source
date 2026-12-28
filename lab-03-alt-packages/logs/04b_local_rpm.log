@@ -1,0 +1,31 @@
+$ rpm -qip /home/snd/labs/lab-03-alt-packages/rpm/RPMS/noarch/lab5-demo-1.0-alt1.noarch.rpm
+Name        : lab5-demo
+Version     : 1.0
+Release     : alt1
+Architecture: noarch
+Install Date: (not installed)
+Group       : Development/Tools
+Size        : 55
+License     : GPL
+Signature   : (none)
+Source RPM  : lab5-demo-1.0-alt1.src.rpm
+Build Date  : Вс 27 дек 2026 10:51:07
+Build Host  : host-4
+Relocations : (not relocatable)
+Vendor      : ALT Linux Team
+Summary     : Educational local package for ALT lab 5
+Description :
+Small educational package used to practice local RPM install and query.
+$ rpm -qlp /home/snd/labs/lab-03-alt-packages/rpm/RPMS/noarch/lab5-demo-1.0-alt1.noarch.rpm
+/usr/share/lab5-demo/hello.txt
+$ sudo rpm -i /home/snd/labs/lab-03-alt-packages/rpm/RPMS/noarch/lab5-demo-1.0-alt1.noarch.rpm
+[exit=0]
+$ rpm -q lab5-demo
+lab5-demo-1.0-alt1.noarch
+$ cat /usr/share/lab5-demo/hello.txt
+Учебный локальный пакет lab5-demo
+$ sudo rpm -e lab5-demo
+[exit=0]
+$ rpm -q lab5-demo
+пакет lab5-demo не установлен
+[exit=1]

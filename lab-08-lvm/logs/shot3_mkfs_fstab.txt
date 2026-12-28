@@ -1,0 +1,21 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo mkfs.ext4 -F /dev/my_vg/my_lv
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo mkdir -p /mnt/my_lv; sudo mount /dev/my_vg/my_lv /mnt/my_lv
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ df -h /mnt/my_lv
+Файловая система        Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/mapper/my_vg-my_lv   974M         284K  906M            1% /mnt/my_lv
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ echo "/dev/my_vg/my_lv  /mnt/my_lv  ext4  defaults  0  2" | sudo tee -a /etc/fstab
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ tail -n 3 /etc/fstab
+UUID=4630-1CFF	/boot/efi	vfat	umask=0,quiet,showexec,iocharset=utf8,codepage=866	1	2
+UUID=559712c1-44ee-4161-95f3-1df932328513	swap	swap	defaults	0	0
+/dev/my_vg/my_lv  /mnt/my_lv  ext4  defaults  0  2
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo umount /mnt/my_lv; sudo mount -a; findmnt /mnt/my_lv; sudo findmnt --verify
+TARGET     SOURCE                  FSTYPE OPTIONS
+/mnt/my_lv /dev/mapper/my_vg-my_lv ext4   rw,relatime
+[32mSuccess, no errors or warnings detected[0m

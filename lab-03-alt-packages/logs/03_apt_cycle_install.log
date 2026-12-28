@@ -1,0 +1,115 @@
+$ apt-cache search neofetch
+fastfetch - Like neofetch, but much faster because written in c
+neofetch - A command-line system information tool
+$ apt-cache show neofetch | head -20
+Package: neofetch
+Section: Monitoring
+Installed Size: 349380
+Maintainer: Alexander Makeenkov <amakeenk@altlinux.org>
+Version: 7.1.0-alt5:sisyphus+342895.100.1.1@1710578036
+Pre-Depends: rpmlib(PayloadIsLzma)
+Depends: caca-utils, coreutils, procps, /usr/bin/env, bash
+Provides: neofetch (= 7.1.0-alt5:sisyphus+342895.100.1.1)
+Architecture: noarch
+Size: 83884
+MD5Sum: b2d7b1bc8a9654d373a413ec65825824
+Filename: neofetch-7.1.0-alt5.noarch.rpm
+Description: A command-line system information tool
+ Neofetch is a command-line system information tool written in bash 3.2+.
+ Neofetch displays information about your operating system, software and
+ hardware in an aesthetic and visually pleasing way.
+Changelog:
+ * Сб мар 16 2024 Alexander Makeenkov <amakeenk@altlinux.org> 7.1.0-alt5
+ - Added ALT Gnome logo (closes: #49652).
+ * Чт фев 29 2024 Alexander Makeenkov <amakeenk@altlinux.org> 7.1.0-alt4
+$ apt-cache search gparted
+gparted - Редактор разделов GParted
+$ apt-cache show gparted | head -15
+Package: gparted
+Section: System/Configuration/Hardware
+Installed Size: 8312902
+Maintainer: Yuri N. Sedunov <aris@altlinux.org>
+Version: 1.8.1-alt2.1:p11+445039.400.6.1@1798232028
+Pre-Depends: rpmlib(SetVersions), rpmlib(PayloadIsLzma)
+Depends: yelp, polkit (>= 0.112), hdparm, dosfstools (>= 3.0.18), mtools, ntfs-3g, btrfs-progs (>= 4.5), cryptsetup, mdadm, dmraid, dmsetup, lvm2, udftools (>= 2.0), exfatprogs (>= 1.1.0), /bin/sh, /lib64/ld-linux-aarch64.so.1, ld-linux-aarch64.so.1()(64bit) (>= set:jieg8), ld-linux-aarch64.so.1(GLIBC_2.17)(64bit), libatkmm-1.6.so.1()(64bit) (>= set:nlsk8iCQNjS2), libc.so.6(GLIBC_2.17)(64bit), libc.so.6(GLIBC_2.33)(64bit), libc.so.6(GLIBC_2.34)(64bit), libc.so.6(GLIBC_2.38)(64bit), libcairomm-1.0.so.1()(64bit) (>= set:njWw607aR7Z47FUPeL5WZK5XXPjRxH642), libgcc_s.so.1(GCC_3.0)(64bit), libgcc_s.so.1(GCC_3.3.1)(64bit), libgdk-3.so.0()(64bit) (>= set:nmukV5), libgdkmm-3.0.so.1()(64bit) (>= set:ojcmjrnzVK8bONgqRpjxhZ2wVS8FUG6K1Zw9VOwV9348ObaNlFXdlCurO4BQQTRtwJoW2), libglib-2.0.so.0()(64bit) (>= set:okVq9OU354zvA8xydhSHEz0fmp4ozGhxDOh1Djqe), libglibmm-2.4.so.1()(64bit) (>= set:ogZBM6hwOr0lB0l3c8XqMpMVZ1M35ZFwE1ojCy1ssfwbxpVMh8UnB1wU6akMfAElFFwJGZxdEUa5q2AnD3Tii1w15ekvDtV8dYiONBqoaaLyZ4O1i2VbwTgCniBRrgmwwF5nM65sc9Ae2qOha4Eqh0xXCXC9zFJAZi39OEVWizwhz8GbemCWODT6cLEUHpZgNsxwXl2uNjWl3yzN2FRBlFfLDNlC0pddemzBmqPh3eiNYamy9MZIFsCdvxB4Zqhn2OViVfxZaJ8dzV12B2oCiIIGBeZHfuwQr6HEklZbqrZwM07RMsE0qm1d43kMr5s9nIzwSG30xrbmKwkeVCupANZgxFWxLO0), libgtk-3.so.0()(64bit) (>= set:qnzi0DCyBVZoZg6fZ0), libgtkmm-3.0.so.1()(64bit) (>= set:rhxFEfDEB394TGfK7T9qD4igh0w8VZxF0WZi0FJwYcg6cGh3QHA22QWAqF0nQ3xd42KxMZ0DFOZfwiAWPd2xwKtMsPF7jXq37qUNd2Hx7PZnSCq0xQrCIZeQgLw13wD1iCi8YL5810RUDsjJZtSDlSVpj5UWd5i1yNi1P96i1J17ChgXtmQn0wGA1j6qEEueiIcRJSsZqAlAWGjphk5GiKUIpP7xbDMcA6BderykM74iZzBxcYw3BzZ2XXkpZeqLuD4lofc8NaM0g5RlVTPFGaGCx3PYb4n2fzEIY00KCmU5okVRNV3qkaloNrbDxmURL3IT4thR5bVnynMTfSyXEdJBC84Viug9KPSygxith9gAYcBZ2sPAmB0MmRQzb00MzhxogxUZwM1BMZKbayjEVieGXRDdpz9iQlis7g7lUxTtdUmMgF8ZwCOv8sfNIxKdD4NlXEX7bZ2Zkw3HCQ45JhCcZtIytP36WZx580doqgpK3S1Arg6FbkFkc0eYTB1nsGXcZhTXuOMGDKKfMM3g9DTOZuRUi6hsJXI0zGia7ZyzgUzvNbAite0JbEZCcwWzrN4dGbz84yZgKewe5Sc6EgLZtFmj6m6MSXC1w55gClfQJTl937thKTUigC83UeziOic3ITtjW05jGmwHjgLcgCCNmZGjnwOZAHE8c8XBjFsdhzFGZFleZ6LihrhRniFkfizWld0sNLf7zY3g0OeEd7AjcLqOC7Qyv3jkkmiv57gdjyrISBspcmp245VVJP7uZumPuJ7NLta2mzyl5gIhnwv7OW7IxKO6ZnM2T1QXkMvuwxX2jxjjQSE7li1iI02B3e4a2rb16MHthqwMY0WfRZJwYjbBqcK026L413YZwejxVZFugFFIgG9hIWjoDxujLmM4eSNHIZshoa1bxn8lqcH4xhkqlKOMUA0sAeVVaavKIdISgxZGMaJJ0a9mLF8Trgv0kryrY8rvOAbcea2iK2pkCIOwd6Y761nc45IFZcXbpEfvQsvN5ZaEyk3qAgbba6QPQECCUZtzjkZCUREnFSj4cDJDVxoSFmSyLG2E9wr3zYplAzsZyqxfERemY1UdF6sFBWULpYcbttSy3oexxZifIixH0Ueageg38LE9wRk9mIGZooqic2obPrlSIzh8r4AtqMZ2Ebyfv1Qa6BcsoQ831EVCkJgD1ZDzay542Gh7F8c8A8ZipZJi13ydf1BZGNU9uAbZuZ0wZ4vR9x3O3EPGGFjp19ZF9UcgFvLO3tghXfUmTVRlOjQY9EZfike1GgflVSFgxQaflEWTy9PBPd83DVb1E8kIL4GR7hLxdhFmuHGisyKnWwhdjh4KzVA2FJp5BnoOuicGkJACKAE5GPE0UWy2QJxZAwugx3FRCfDiIh7IhsmoUoeg8QtjGuUYoW11EnM1SU9egEcc9NyKHp13X6me1ivIFvCPk28Gb4JddZhyhohUImBGU114wLXUUgN), libpangomm-1.4.so.1()(64bit) (>= set:nlWyV5DkNaZ20), libparted-fs-resize.so.0()(64bit) (>= set:fcRdz3Qkt5), libparted-fs-resize.so.0(LIBPARTED_FS_RESIZE_0.0.0)(64bit), libparted.so.2()(64bit) (>= set:mgeiZa0wnxhvz3TM4frQEsKWo2ZCatpm94H2U5pri90ARdZkLU8kyZuuuHHH3xiS8OtQ4hk5MktYPmV9jra07HnZbMaAuCz6VGthXLBFKJZH15jjZqAz7), libsigc-2.0.so.0()(64bit) (>= set:kfGmuhren1nuFiDpC4BAWBqBScoWi8cDOP90GndANkK39CRu055IQZqN5WURqVBJZnLV4), libstdc++.so.6(CXXABI_1.3)(64bit), libstdc++.so.6(CXXABI_1.3.9)(64bit), libstdc++.so.6(GLIBCXX_3.4)(64bit), libstdc++.so.6(GLIBCXX_3.4.11)(64bit), libstdc++.so.6(GLIBCXX_3.4.15)(64bit), libstdc++.so.6(GLIBCXX_3.4.21)(64bit), libstdc++.so.6(GLIBCXX_3.4.29)(64bit), libstdc++.so.6(GLIBCXX_3.4.32)(64bit), libstdc++.so.6(GLIBCXX_3.4.9)(64bit), libuuid.so.1()(64bit) (>= set:igqfi1t), libuuid.so.1(UUID_1.0)(64bit), rtld(GNU_HASH)
+Provides: gparted (= 1.8.1-alt2.1:p11+445039.400.6.1)
+Architecture: aarch64
+Size: 2412966
+MD5Sum: 8faaea3d701fb76d6a69527cd2103c3d
+Filename: gparted-1.8.1-alt2.1.aarch64.rpm
+Description: Редактор разделов GParted
+ GParted - GParted Partition Editor. Он использует libparted для
+ обнаружения и манипуляций с устройствами и таблицами разделов, а также
+$ sudo apt-get -s install neofetch | tail -12
+Inst libid3tag (0.16.4-alt1:p11+421750.100.2.1@1782389132 p11:1798305905/ALT Linux p11)
+Inst libraw (0.21.5-alt1:p11+403729.100.1.1@1766584180 p11:1798305905/ALT Linux p11)
+Inst imlib2 (1.12.3-alt1:p11+382504.6700.7.1@1750183187 p11:1798305905/ALT Linux p11)
+Inst libcaca [0.99-alt23:p11+348818.100.1.1@1716523272] (0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 p11:1798305905/ALT Linux p11)
+Inst caca-utils (0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 p11:1798305905/ALT Linux p11)
+Inst neofetch (7.1.0-alt5:sisyphus+342895.100.1.1@1710578036 p11:1798305905/ALT Linux p11)
+Conf libid3tag (0.16.4-alt1:p11+421750.100.2.1@1782389132 p11:1798305905/ALT Linux p11)
+Conf libraw (0.21.5-alt1:p11+403729.100.1.1@1766584180 p11:1798305905/ALT Linux p11)
+Conf imlib2 (1.12.3-alt1:p11+382504.6700.7.1@1750183187 p11:1798305905/ALT Linux p11)
+Conf libcaca (0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 p11:1798305905/ALT Linux p11)
+Conf caca-utils (0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 p11:1798305905/ALT Linux p11)
+Conf neofetch (7.1.0-alt5:sisyphus+342895.100.1.1@1710578036 p11:1798305905/ALT Linux p11)
+$ printf "y\n" | sudo apt-get install neofetch
+Чтение списков пакетов...
+Построение дерева зависимостей...
+Следующие дополнительные пакеты будут установлены:
+  caca-utils  imlib2  libcaca  libid3tag  libraw
+Следующие пакеты будут ОБНОВЛЕНЫ:
+  libcaca
+Следующие НОВЫЕ пакеты будут установлены:
+  caca-utils  imlib2  libid3tag  libraw  neofetch
+1 будет обновлено, 5 новых установлено, 0 пакетов будет удалено и 559 не будет обновлено.
+Необходимо получить 925kB архивов.
+После распаковки потребуется дополнительно 6027kB дискового пространства.
+Продолжить? [Y/n] Получено: 1 http://ftp.altlinux.org p11/branch/aarch64/classic libid3tag 0.16.4-alt1:p11+421750.100.2.1@1782389132 [37,6kB]
+Получено: 2 http://ftp.altlinux.org p11/branch/aarch64/classic libraw 0.21.5-alt1:p11+403729.100.1.1@1766584180 [365kB]
+Получено: 3 http://ftp.altlinux.org p11/branch/aarch64/classic imlib2 1.12.3-alt1:p11+382504.6700.7.1@1750183187 [184kB]
+Получено: 4 http://ftp.altlinux.org p11/branch/aarch64/classic libcaca 0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 [198kB]
+Получено: 5 http://ftp.altlinux.org p11/branch/aarch64/classic caca-utils 0.99.20.3.1-alt0.3:p11+442838.100.1.1@1795962103 [56,3kB]
+Получено: 6 http://ftp.altlinux.org p11/branch/noarch/classic neofetch 7.1.0-alt5:sisyphus+342895.100.1.1@1710578036 [83,9kB]
+Получено 925kB за 0s (1518kB/s).
+Совершаем изменения...
+Подготовка...                           ################################# [100%]
+Обновление / установка...
+1: libcaca-0.99.20.3.1-alt0.3           ################################# [ 14%]
+2: libraw-0.21.5-alt1                   ################################# [ 29%]
+3: libid3tag-0.16.4-alt1                ################################# [ 43%]
+4: imlib2-1.12.3-alt1                   ################################# [ 57%]
+5: caca-utils-0.99.20.3.1-alt0.3        ################################# [ 71%]
+6: neofetch-7.1.0-alt5                  ################################# [ 86%]
+Очистка / удаление... 
+7: libcaca-0.99-alt23                   ################################# [100%]
+Завершено.
+[exit=0]
+$ rpm -q neofetch
+neofetch-7.1.0-alt5.noarch
+$ neofetch
+[?25l[?7l[0m[33m[1m             ##############
+[0m[33m[1m         ######################
+[0m[33m[1m       ##########################
+[0m[33m[1m     ##+[38;5;16m[1m###*[0m[33m[1m#######################
+[0m[33m[1m   #####[38;5;16m[1m#[0m[33m[1m*[38;5;16m[1m###%+[0m[33m[1m######################
+[0m[33m[1m  ########[38;5;16m[1m%[0m[33m[1m*#[38;5;16m[1m%#####[0m[33m[1m###################
+[0m[33m[1m ##########[38;5;16m[1m##[0m[33m[1m*#*[38;5;16m[1m#######%+[0m[33m[1m##############
+[0m[33m[1m#############[38;5;16m[1m%#############%[0m[33m[1m############
+[0m[33m[1m#############[38;5;16m[1m+################[0m[33m[1m##########
+[0m[33m[1m##############[38;5;16m[1m################*[0m[33m[1m#########
+[0m[33m[1m##############[38;5;16m[1m+################+[0m[33m[1m########
+[0m[33m[1m###############[38;5;16m[1m##########[0m[33m[1m###[38;5;16m[1m+##%[0m[33m[1m########
+[0m[33m[1m###############[38;5;16m[1m+########[0m[33m[1m######[38;5;16m[1m###[0m[33m[1m#######
+[0m[33m[1m#############[38;5;16m[1m*####[0m[33m[1m############[38;5;16m[1m%#+[0m[33m[1m#######
+[0m[33m[1m############[38;5;16m[1m+###[38;5;15m[1m####[0m[33m[1m##########[38;5;16m[1m%#*[0m[33m[1m#######
+[0m[33m[1m ##########[38;5;16m[1m###*[38;5;15m[1m######[38;5;16m[1m+#+[0m[33m[1m#####[38;5;16m[1m+##*[0m[33m[1m######
+[0m[33m[1m  #########[38;5;16m[1m##%[38;5;15m[1m#####[38;5;16m[1m:%#####[0m[33m[1m###[38;5;16m[1m###*[0m[33m[1m#####
+[0m[33m[1m   ########[38;5;16m[1m%#+[38;5;15m[1m######[38;5;16m[1m#############[0m[33m[1m####
+[0m[33m[1m     #####[38;5;16m[1m##%:[38;5;15m[1m######[38;5;16m[1m:############[0m[33m[1m##
+[0m[33m[1m       ##[38;5;16m[1m+##*[38;5;15m[1m########[38;5;16m[1m############[0m[33m[1m
+[0m[33m[1m         [38;5;16m[1m###[38;5;15m[1m#########[38;5;16m[1m##########[0m[33m[1m
+[0m[33m[1m             [38;5;15m[1m########[38;5;16m[1m######[0m[33m[1m[0m
+[22A[9999999D[43C[0m[1m[33m[1msnd[0m@[33m[1mhost-4[0m 
+[43C[0m----------[0m 
+[43C[0m[33m[1mOS[0m[0m:[0m ALT Workstation 11.2 (Prometheus) aarch64[0m 

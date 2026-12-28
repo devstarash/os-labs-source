@@ -1,0 +1,16 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo lvextend -L +500M /dev/my_vg/my_lv
+  Size of logical volume my_vg/my_lv changed from 1,00 GiB (256 extents) to <1,49 GiB (381 extents).
+[32m  Logical volume my_vg/my_lv successfully resized.[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo resize2fs /dev/my_vg/my_lv
+resize2fs 1.47.1 (20-May-2024)
+Filesystem at /dev/my_vg/my_lv is mounted on /mnt/my_lv; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/my_vg/my_lv is now 390144 (4k) blocks long.
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ df -h /mnt/my_lv
+Файловая система        Размер Использовано  Дост Использовано% Cмонтировано в
+[32m/dev/mapper/my_vg-my_lv   1,5G         284K  1,4G            1% /mnt/my_lv[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo lvs; sudo df -h /mnt/my_lv; sudo cat /mnt/my_lv/test.txt
+  LV    VG    Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  my_lv my_vg -wi-ao---- <1,49g                                                    
+Учебный файл LVM Вс 27 дек 2026 11:31:26 MSK

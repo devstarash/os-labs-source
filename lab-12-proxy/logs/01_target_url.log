@@ -1,0 +1,28 @@
+$ curl -v --max-time 25 https://download.teleguide.su/download/new3/xmltv.xml.gz -o /tmp/xmltv_direct.gz
+* IPv4: 172.67.169.254, 104.21.71.62
+*   Trying [2606:4700:3034::6815:473e]:443...
+* Immediate connect fail for 2606:4700:3034::6815:473e: Сеть недоступна
+* connect to 2606:4700:3034::6815:473e port 443 from :: port 0 failed: Сеть недоступна
+*   Trying 172.67.169.254:443...
+* GnuTLS priority: NORMAL:%PROFILE_MEDIUM:-ARCFOUR-128:-CTYPE-ALL:+CTYPE-X509:-VERS-SSL3.0:-VERS-TLS-ALL:+VERS-TLS1.3:+VERS-TLS1.2
+* ALPN: curl offers h2,http/1.1
+* SSL Trust Anchors:
+*   CAfile: 126 certificates in /usr/share/ca-certificates/ca-bundle.crt
+* Connection timed out after 25002 milliseconds
+* closing connection #0
+curl: (28) Connection timed out after 25002 milliseconds
+[exit=28]
+$ curl -v --max-time 25 -x http://127.0.0.1:8001 https://download.teleguide.su/download/new3/xmltv.xml.gz -o /tmp/xmltv_proxy.gz
+> 
+< HTTP/1.0 200 Connection established
+< 
+* CONNECT phase completed for HTTP proxy
+* CONNECT tunnel established, response 200
+* GnuTLS priority: NORMAL:%PROFILE_MEDIUM:-ARCFOUR-128:-CTYPE-ALL:+CTYPE-X509:-VERS-SSL3.0:-VERS-TLS-ALL:+VERS-TLS1.3:+VERS-TLS1.2
+* ALPN: curl offers h2,http/1.1
+* SSL Trust Anchors:
+*   CAfile: 126 certificates in /usr/share/ca-certificates/ca-bundle.crt
+* Connection timed out after 25006 milliseconds
+* closing connection #0
+curl: (28) Connection timed out after 25006 milliseconds
+[exit=28]

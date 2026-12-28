@@ -1,0 +1,25 @@
+$ bash -n work.sh
+[exit=0]
+$ bash work.sh
+До export: нет
+После export: локальная
+status=7
+failure.err: Ошибка подключения
+Проверка завершена
+[exit=0]
+$ echo "result.txt:"; cat result.txt
+result.txt:
+узел А\data
+$ echo "out.txt:"; cat out.txt
+out.txt:
+готово
+$ echo "err.txt:"; cat err.txt
+err.txt:
+диагностика
+$ echo "failure.err:"; cat failure.err
+failure.err:
+Ошибка подключения
+$ od -An -tx1 -c result.txt | head -3
+  d1  83  d0  b7  d0  b5  d0  bb  20  d0  90  5c  64  61  74  61
+ 321 203 320 267 320 265 320 273     320 220   \   d   a   t   a
+  0a

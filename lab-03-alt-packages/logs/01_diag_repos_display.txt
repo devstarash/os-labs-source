@@ -1,0 +1,37 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ cat /etc/os-release
+NAME=ALT
+VERSION=11.2
+ID=altlinux
+VERSION_ID=11.2
+VERSION_CODENAME=prometheus
+PRETTY_NAME="ALT Workstation 11.2 (Prometheus)"
+ANSI_COLOR="1;33"
+CPE_NAME="cpe:/o:alt:workstation:11.2"
+BUILD_ID="Workstation 11.2"
+HOME_URL="https://basealt.ru/"
+BUG_REPORT_URL="https://bugs.altlinux.org/"
+DOCUMENTATION_URL="https://docs.altlinux.org/"
+SUPPORT_URL="https://support.basealt.ru/"
+VARIANT="Workstation"
+VARIANT_ID=workstation
+LOGO=alt-distro-logo
+ALT_BRANCH_ID=p11
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ uname -r
+6.12.94-6.12-alt1
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ sudo rpm -qa | sort > /root/packages-before.txt
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ sudo wc -l /root/packages-before.txt
+2095 /root/packages-before.txt
+# ЛР5: настройки репозиториев проверены, студент, 27.12.2026
+# ftp.altlinux.org (ALT Linux, Moscow)
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ sudo apt-get update
+Получено: 1 http://ftp.altlinux.org p11/branch/aarch64 release [4210B]
+Получено: 2 http://ftp.altlinux.org p11/branch/noarch release [2831B]
+Получено 7041B за 0s (23,2kB/s).
+Найдено http://ftp.altlinux.org p11/branch/aarch64/classic pkglist
+Найдено http://ftp.altlinux.org p11/branch/aarch64/classic release
+Найдено http://ftp.altlinux.org p11/branch/noarch/classic pkglist
+Найдено http://ftp.altlinux.org p11/branch/noarch/classic release
+Чтение списков пакетов...
+Построение дерева зависимостей...
+[33m[exit=0][0m

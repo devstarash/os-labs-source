@@ -1,0 +1,23 @@
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ cat results/levels-table.txt
+Формат   Уровень  Байт       Время_с  Файл
+gzip     1        10567615   0.35     test-data-fast.tar.gz
+gzip     9        10554299   0.37     test-data-max.tar.gz
+xz       0        10501624   1.52     test-data-fast.tar.xz
+xz       9        10505472   2.66     test-data-max.tar.xz
+zstd     1        10515375   0.01     test-data-fast.tar.zst
+zstd     19       10508844   2.02     test-data-max.tar.zst
+
+# Защищённый ZIP (пароль введён интерактивно, не сохранён)
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ zip -er archives/documents-protected.zip source/documents
+[exit=0]
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ unzip -l archives/documents-protected.zip | tail -n 6
+Archive:  archives/documents-protected.zip
+---------  ---------- -----   ----
+---------                     -------
+    82961                     202 files
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ unzip archives/documents-protected.zip -d restore/protected-zip  (пароль введён интерактивно)
+[exit=0]
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ unzip -p archives/documents-protected.zip source/documents/document_1.txt  # без пароля
+Строки с запросом пароля: ['[archives/documents-protected.zip] source/documents/document_1.txt password: ']
+[exit=9]
+Восстановленный document_1.txt (первые 2 строки): Лабораторная работа по архивированию и сжатию данных. | Номер тестового документа: 1

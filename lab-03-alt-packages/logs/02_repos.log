@@ -1,0 +1,37 @@
+$ sudo mkdir -p /root/lab5-backup
+$ sudo cp -a /etc/apt/sources.list.d /root/lab5-backup/
+$ ls -l /etc/apt/sources.list.d/
+итого 16
+-rw-r--r-- 1 root root 554 дек 27 09:54 alt.list
+-rw-r--r-- 1 root root 543 апр 21  2026 altsp.list
+-rw-r--r-- 1 root root 662 апр 21  2026 ipsl.list
+-rw-r--r-- 1 root root 481 апр 21  2026 yandex.list
+$ sudo cat /etc/apt/sources.list.d/alt.list
+# ftp.altlinux.org (ALT Linux, Moscow)
+
+# ALT Platform 11
+#rpm [p11] ftp://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/aarch64 classic
+#rpm [p11] ftp://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/noarch classic
+
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/aarch64 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/noarch classic
+
+#rpm [p11] rsync://ftp.altlinux.org/ALTLinux p11/branch/aarch64 classic
+#rpm [p11] rsync://ftp.altlinux.org/ALTLinux p11/branch/noarch classic
+
+$ sudo sed -i '1i# ЛР5: настройки репозиториев проверены, студент, 27.12.2026' /etc/apt/sources.list.d/alt.list
+$ head -3 /etc/apt/sources.list.d/alt.list
+# ЛР5: настройки репозиториев проверены, студент, 27.12.2026
+# ftp.altlinux.org (ALT Linux, Moscow)
+
+$ sudo apt-get update
+Получено: 1 http://ftp.altlinux.org p11/branch/aarch64 release [4210B]
+Получено: 2 http://ftp.altlinux.org p11/branch/noarch release [2831B]
+Получено 7041B за 0s (23,2kB/s).
+Найдено http://ftp.altlinux.org p11/branch/aarch64/classic pkglist
+Найдено http://ftp.altlinux.org p11/branch/aarch64/classic release
+Найдено http://ftp.altlinux.org p11/branch/noarch/classic pkglist
+Найдено http://ftp.altlinux.org p11/branch/noarch/classic release
+Чтение списков пакетов...
+Построение дерева зависимостей...
+[exit=0]

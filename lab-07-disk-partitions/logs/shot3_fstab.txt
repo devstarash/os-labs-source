@@ -1,0 +1,17 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ echo 'UUID=9abb3717-af81-4df6-9fde-27414ba213df  /mnt/mydisk  ext4  defaults  0  2' | sudo tee -a /etc/fstab
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ tail -n 3 /etc/fstab
+UUID=4630-1CFF	/boot/efi	vfat	umask=0,quiet,showexec,iocharset=utf8,codepage=866	1	2
+UUID=559712c1-44ee-4161-95f3-1df932328513	swap	swap	defaults	0	0
+UUID=9abb3717-af81-4df6-9fde-27414ba213df  /mnt/mydisk  ext4  defaults  0  2
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo umount /mnt/mydisk
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo mount -a   # проверка автоподключения по fstab (эмуляция этапа загрузки)
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ findmnt /mnt/mydisk
+TARGET      SOURCE       FSTYPE OPTIONS
+/mnt/mydisk /dev/loop0p1 ext4   rw,relatime
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo findmnt --verify
+Success, no errors or warnings detected
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ df -h /mnt/mydisk
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/loop0p1       233M          78K  217M            1% /mnt/mydisk
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo cat /mnt/mydisk/test.txt
+Учебный файл ЛР6 Вс 27 дек 2026 11:29:52 MSK

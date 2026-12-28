@@ -1,0 +1,19 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ curl -sS -D - http://127.0.0.1:8080/ -o /dev/null
+HTTP/1.1 302 Found
+Server: nginx/1.31.11
+X-Powered-By: PHP/7.4.33
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ curl -sS -L -o /tmp/oc_login.html -w "http=%{http_code} size=%{size_download}\n" http://127.0.0.1:8080/
+http=200 size=10379
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ grep -o "<title>[^<]*" /tmp/oc_login.html | head -1
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ curl -sS -I http://127.0.0.1:8080/.well-known/caldav
+HTTP/1.1 302 Moved Temporarily
+Location: http://127.0.0.1/remote.php/caldav/
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ curl -sS -I http://127.0.0.1:8080/.well-known/carddav
+HTTP/1.1 302 Moved Temporarily
+Location: http://127.0.0.1/remote.php/carddav/
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ curl -sS -u admin:AdminPass123! -X PROPFIND -H "Depth: 1" http://127.0.0.1:8080/remote.php/dav/files/admin/ -o /tmp/dav.xml -w "PROPFIND http=%{http_code}\n"
+[32mPROPFIND http=207 bytes=1835[0m
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ docker exec oc-nginx nginx -t
+nginx: configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

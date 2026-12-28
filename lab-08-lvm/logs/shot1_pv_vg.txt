@@ -1,0 +1,36 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ printf 'o\nn\np\n1\n\n\nt\n8e\nw\n' | sudo fdisk /dev/loop0
+...
+[32mHex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux LVM'.[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo fdisk -l /dev/loop0 /dev/loop1
+Диск /dev/loop0: 1,17 GiB, 1258291200 байт, 2457600 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: dos
+Идентификатор диска: 0x6718261d
+
+Устр-во      Загрузочный начало   Конец Секторы Размер Идентификатор Тип
+[32m/dev/loop0p1               2048 2457599 2455552   1,2G            8e Linux LVM[0m
+
+
+Диск /dev/loop1: 1,17 GiB, 1258291200 байт, 2457600 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: dos
+Идентификатор диска: 0xc0168a81
+
+Устр-во      Загрузочный начало   Конец Секторы Размер Идентификатор Тип
+[32m/dev/loop1p1               2048 2457599 2455552   1,2G            8e Linux LVM[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo pvcreate /dev/loop0p1 /dev/loop1p1
+[32m  Physical volume "/dev/loop0p1" successfully created.[0m
+[32m  Physical volume "/dev/loop1p1" successfully created.[0m
+...
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo vgcreate my_vg /dev/loop0p1 /dev/loop1p1
+[32m  Volume group "my_vg" successfully created[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-08-lvm[0m$ sudo vgdisplay my_vg
+  --- Volume group ---
+  VG Name               my_vg
+  System ID             
+  Format                lvm2
+  Metadata Areas        2

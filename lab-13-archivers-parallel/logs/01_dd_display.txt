@@ -1,0 +1,12 @@
+[1;32msnd@host-4[0m:[1;34m~/archivers-parallel[0m$ dd if=/dev/zero of=filezero bs=10M count=10
+10+0 records in
+10+0 records out
+104857600 bytes (105 MB, 100 MiB) copied, 0,0460528 s, 2,3 GB/s
+[1;32msnd@host-4[0m:[1;34m~/archivers-parallel[0m$ dd if=/dev/urandom of=filernd bs=10M count=10
+10+0 records in
+10+0 records out
+104857600 bytes (105 MB, 100 MiB) copied, 0,295362 s, 355 MB/s
+[1;32msnd@host-4[0m:[1;34m~/archivers-parallel[0m$ ls -lh filezero filernd; nproc
+-rw-r--r-- 1 snd snd 100M дек 27 11:25 filernd
+-rw-r--r-- 1 snd snd 100M дек 27 11:25 filezero
+4

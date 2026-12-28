@@ -1,0 +1,33 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-09-raid[0m$ sudo fdisk -l (типы разделов fd)
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+[32m/dev/loop0p1               2048 524287  522240   255M            fd Автоопределение Linux raid[0m
+Диск /dev/loop1: 256 MiB, 268435456 байт, 524288 секторов
+[32m/dev/loop1p1               2048 524287  522240   255M            fd Автоопределение Linux raid[0m
+Диск /dev/loop2: 256 MiB, 268435456 байт, 524288 секторов
+[32m/dev/loop2p1               2048 524287  522240   255M            fd Автоопределение Linux raid[0m
+Диск /dev/loop3: 256 MiB, 268435456 байт, 524288 секторов
+[32m/dev/loop3p1               2048 524287  522240   255M            fd Автоопределение Linux raid[0m
+Диск /dev/loop4: 256 MiB, 268435456 байт, 524288 секторов
+[32m/dev/loop4p1               2048 524287  522240   255M            fd Автоопределение Linux raid[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-09-raid[0m$ sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/loop0p1 /dev/loop1p1
+To optimalize recovery speed, it is recommended to enable write-indent bitmap, do you want to enable it now? [y/N]? mdadm: Note: this array has metadata at the start and
+    may not be suitable as a boot device.  If you plan to
+    store '/boot' on this device please ensure that
+    your boot-loader understands md/v1.x metadata, or use
+    --metadata=0.90
+Continue creating array [y/N]? mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md0 started.
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-09-raid[0m$ sudo mdadm --create /dev/md1 --level=5 --raid-devices=3 /dev/loop2p1 /dev/loop3p1 /dev/loop4p1
+To optimalize recovery speed, it is recommended to enable write-indent bitmap, do you want to enable it now? [y/N]? mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md1 started.
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-09-raid[0m$ cat /proc/mdstat
+Personalities : [raid6] [raid5] [raid4] [raid1] 
+[32mmd1 : active raid5 loop4p1[3] loop3p1[1] loop2p1[0][0m
+      518144 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+[32mmd0 : active raid1 loop1p1[1] loop0p1[0][0m
+      260096 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+unused devices: <none>

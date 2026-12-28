@@ -1,0 +1,25 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ echo "@teachers - maxlogins 2" | sudo tee /etc/security/limits.d/50-teachers.conf
+@teachers - maxlogins 2
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ grep -rl pam_limits /etc/pam.d/
+SESSION1
+SESSION2
+SESSION3
+third_rc=0
+petrov   pts/1        2026-12-27 11:59 (127.0.0.1)
+petrov   pts/3        2026-12-27 11:59 (127.0.0.1)
+SESSION1
+SESSION2
+[31mThere were too many logins for 'petrov'.[0m
+Last login: Sun Dec 27 11:59:22 2026 from 127.0.0.1
+[31mthird_rc=254[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ grep -rl pam_lastlog /etc/pam.d/
+ГИС «Электронный дневник». Доступ только для уполномоченных пользователей.
+Действия пользователей регистрируются.
+TMOUT=900
+readonly TMOUT
+export TMOUT
+Действия пользователей регистрируются.
+Last login: Sun Dec 27 11:59:36 2026 from 127.0.0.1
+TMOUT=0
+TMOUT=900
+[31m-bash: TMOUT: переменная только для чтения[0m

@@ -1,0 +1,29 @@
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ echo "PID оболочки: $$"
+PID оболочки: 15564
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p $$ -o pid,ppid,user,tty,stat,comm
+    PID    PPID USER     TT       STAT COMMAND
+  15564   15562 snd      pts/0    Ss   bash
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ sleep 7200 &
+[1] 15569
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ pid_sleep=$!; echo "PID sleep: $pid_sleep"
+PID sleep: 15569
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$$,$pid_sleep" -o pid,ppid,user,tty,stat,etime,time,args
+    PID    PPID USER     TT       STAT     ELAPSED     TIME COMMAND
+  15564   15562 snd      pts/0    Ss         00:00 00:00:00 bash --norc --noprof
+  15569   15564 snd      pts/0    S          00:00 00:00:00 sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -ef --forest | grep -E "bash|sleep" | grep -v grep | head -12
+snd         1797    1719  0 10:29 ?        00:00:00  |   \_ /bin/bash /usr/bin/gnome-legacy-theme-switcher daemon
+snd         1827    1797  0 10:29 ?        00:00:00  |   |   \_ /bin/bash /usr/bin/gnome-legacy-theme-switcher daemon
+snd        15326    6689  0 11:00 ?        00:00:00  |   |       \_ /bin/bash -c L=/home/snd/labs/lab-03-alt-packages; { echo '$ flatpak --user install -y flathub org.videolan.VLC'; timeout 900 flatpak --user install -y flathub org.videolan.VLC 2>&1; echo "[exit=$?]"; echo '$ flatpak --user list'; flatpak --user list 2>&1; } > $L/logs/07_flatpak_install.log 2>&1
+snd        15564   15562  0 11:01 pts/0    00:00:00  |   |           |   \_ bash --norc --noprofile -i
+snd        15569   15564  0 11:01 pts/0    00:00:00  |   |           |       \_ sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p $$ -o pid,ppid,comm
+    PID    PPID COMMAND
+  15564   15562 bash
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ p=$$; while [ "$p" -gt 1 ]; do ps -p $p -o pid,ppid,comm --no-headers; p=$(ps -p $p -o ppid= | tr -d " "); done; ps -p 1 -o pid,ppid,comm --no-headers
+  15564   15562 bash
+  15562   15552 python3
+  15552    6689 bash
+   6689    6126 opencode-pty
+   6126    1719 opencode
+   1719       1 systemd

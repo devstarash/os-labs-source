@@ -1,0 +1,15 @@
+$ sudo -u snd bash -lc "docker ps -a"
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS                      PORTS     NAMES
+25a869ca983c   ubuntu    "/bin/bash"   19 seconds ago   Exited (0) 14 seconds ago             lab-docker-ubuntu
+$ sudo -u snd bash -lc "docker inspect -f '{{.Name}} status={{.State.Status}} exit={{.State.ExitCode}} image={{.Config.Image}}' lab-docker-ubuntu"
+/lab-docker-ubuntu status=exited exit=0 image=ubuntu
+$ sudo -u snd bash -lc "docker diff lab-docker-ubuntu"
+C /root
+A /root/.bash_history
+A /root/container-file.txt
+$ sudo -u snd bash -lc "docker images ubuntu"
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+ubuntu:latest   0451ca0f4ace        121MB             0B   U    
+$ systemctl is-active docker; systemctl is-enabled docker
+active
+enabled

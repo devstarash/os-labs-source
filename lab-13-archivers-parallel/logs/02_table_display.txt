@@ -1,0 +1,12 @@
+[1;32msnd@host-4[0m:[1;34m~/archivers-parallel[0m$ cat ~/archivers-parallel/summary-table.txt
+Файл     Алгоритм  Однопот.(прог)       с Многопот.(прог)       с  Ускорение Размер однопот. Размер многопот.
+filezero gzip      gzip              0.64 pigz               0.14      4.57x          101800           114426
+filezero bzip2     bzip2             1.15 pbzip2             0.36      3.19x             113             5615
+filezero xz        xz                1.56 pixz               0.60      2.60x           15388            16048
+filezero 7z        7z                2.50 7z                 0.94      2.66x           15464            15464
+filezero zstd      zstd              0.03 zstd               0.02      1.50x            3307             3307
+filernd  gzip      gzip              3.40 pigz               0.89      3.82x       104874252        104889626
+filernd  bzip2     bzip2            14.41 pbzip2             5.88      2.45x       105322875        105326167
+filernd  xz        xz               47.69 pixz              16.05      2.97x       104862856        104862684
+filernd  7z        7z               43.33 7z                 9.00      4.81x       104864212        104864212
+filernd  zstd      zstd              0.07 zstd               0.08   0.88x(!)       104860014        104860014

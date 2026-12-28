@@ -1,0 +1,11 @@
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ bash -c 'printf "OUT\n"; printf "ERR\n" >&2' > both.txt 2>&1
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ cat both.txt
+OUT
+ERR
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ { bash -c 'printf "OUT\n"; printf "ERR\n" >&2' 2>&1 > only-out.txt; } 2> only-out.err.log
+ERR
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "only-out.txt:"; cat only-out.txt
+only-out.txt:
+OUT
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-02[0m$ echo "only-out.err.log (ERR ушёл в терминал):"; cat only-out.err.log
+only-out.err.log (ERR ушёл в терминал):

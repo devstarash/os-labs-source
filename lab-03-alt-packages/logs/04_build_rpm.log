@@ -1,0 +1,25 @@
+Выполняется(%install): /bin/sh -e /tmp/.private/snd/rpmb-tmp.0MNMMQ
++ umask 022
++ /bin/mkdir -p /home/snd/labs/lab-03-alt-packages/rpm/BUILD
++ cd /home/snd/labs/lab-03-alt-packages/rpm/BUILD
++ /bin/chmod -Rf u+rwX -- /tmp/.private/snd/lab5-demo-buildroot
++ :
++ /bin/rm -rf -- /tmp/.private/snd/lab5-demo-buildroot
++ PATH=/usr/libexec/rpm-build:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ mkdir -p /tmp/.private/snd/lab5-demo-buildroot/usr/share/lab5-demo
++ printf 'Учебный локальный пакет lab5-demo\n'
++ /usr/lib/rpm/brp-alt
+Cleaning files in /tmp/.private/snd/lab5-demo-buildroot (auto)
+Verifying and fixing files in /tmp/.private/snd/lab5-demo-buildroot (binconfig,pkgconfig,libtool,desktop,gnuconfig)
+Checking contents of files in /tmp/.private/snd/lab5-demo-buildroot/ (default)
+Compressing files in /tmp/.private/snd/lab5-demo-buildroot (auto)
+Verifying ELF objects in /tmp/.private/snd/lab5-demo-buildroot (arch=normal,fhs=normal,lfs=relaxed,lint=relaxed,rpath=normal,stack=normal,textrel=normal,unresolved=normal)
+Splitting links to aliased files under /{,s}bin in /tmp/.private/snd/lab5-demo-buildroot
+Processing files: lab5-demo-1.0-alt1
+Finding Provides (using /usr/lib/rpm/find-provides)
+Выполняется(+autodep): /bin/sh -e /tmp/.private/snd/rpmb-autodep.3C4UcJ
+find-provides: running scripts (alternatives,debuginfo,lib,pam,perl,pkgconfig,python,python3,shell,sysusers)
+Finding Requires (using /usr/lib/rpm/find-requires)
+Выполняется(+autodep): /bin/sh -e /tmp/.private/snd/rpmb-autodep.e4ivtr
+find-requires: running scripts (cpp,debuginfo,files,lib,pam,perl,pkgconfig,pkgconfiglib,python,python3,rpmlib,shebang,shell,static,symlinks,systemd-services)
+Wrote: /home/snd/labs/lab-03-alt-packages/rpm/RPMS/noarch/lab5-demo-1.0-alt1.noarch.rpm (w2.lzdio)

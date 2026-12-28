@@ -1,0 +1,7 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-11-owncloud[0m$ docker exec -u www-data oc-php php occ maintenance:install --database=mysql --database-host=db --database-name=owncloud --database-user=owncloud --database-pass=owncloudpass --admin-user=admin --admin-pass=... --data-dir=/var/www/owncloud/data
+[32mownCloud was successfully installed[0m
+[32m  - installed: true[0m
+  - first_install_version: 10.13.2.3
+  - versionstring: 10.13.2
+  - edition: Community
+  - admin: admin

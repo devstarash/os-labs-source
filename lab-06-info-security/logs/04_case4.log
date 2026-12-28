@@ -1,0 +1,26 @@
+$ sudo -u smirnov google-authenticator -t -d -f -r 3 -R 30 -w 3 -C
+Your new secret key is: Q2L4RDDUJ7TAJBAFNJQM6N4UXI
+Your verification code for code 1 is 841766
+Your emergency scratch codes are:
+  45141051
+  95808860
+  37191735
+  17552738
+  89207198
+rc=0
+$ sudo ls -l /home/smirnov/.google_authenticator; head -c 20 (секрет скрыт)
+-r-------- 1 smirnov smirnov 135 дек 27 11:59 /home/smirnov/.google_authenticator
+$ cat /etc/pam.d/sshd
+#%PAM-1.0
+auth		include		common-login
+auth		[success=1 default=ignore]	pam_succeed_if.so quiet user notingroup admins
+auth		required	pam_google_authenticator.so
+account		include		common-login
+password	include		common-login
+session		include		common-login
+$ sudo /usr/sbin/sshd -t && sudo systemctl restart sshd
+sshd -t rc=0
+$ sudo /usr/sbin/sshd -T | grep -Ei "^(kbdinteractiveauthentication|usepam|passwordauthentication)"
+usepam yes
+passwordauthentication yes
+kbdinteractiveauthentication yes

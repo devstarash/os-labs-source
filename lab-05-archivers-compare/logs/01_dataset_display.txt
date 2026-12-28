@@ -1,0 +1,22 @@
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ du -sh source
+13M	source
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ find source -type f | wc -l
+226
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ ls -l source/nested/link-to-document_1.txt
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ ls -l source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 source/documents/private.txt
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ ls -l source/scripts/
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ (cd source; find . -type f -print0 | sort -z | xargs -0 sha256sum > ../results/source.sha256)
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ head -n 5 results/source.sha256
+afa9dd08395ec567ab8c7d69b159b4c97e0d38b9c105c1b4b2833921ee68a34b  ./binary/random-10M.bin
+ad617e3edf9874dbb66919e185f1d4ec953f09dbc414b27176a713f7501de621  ./documents/document_100.txt
+50a6dcb7ba7f8db190650d4645bcae4c36bb49a36ce8e2668cc1b06f12a9e8ef  ./documents/document_101.txt
+035c3af16ff0d8596dba121fff2a8a9b46f67473ec3ccd37f32fe1fdd2933fe1  ./documents/document_102.txt
+f8287083b6d8089083a63280dd05a7d7e41dfafbc25c2906ed9ea1f3928bf3cc  ./documents/document_103.txt
+...
+[1;32msnd@host-4[0m:[1;34m~/archive-lab[0m$ wc -l results/source.sha256
+226 results/source.sha256

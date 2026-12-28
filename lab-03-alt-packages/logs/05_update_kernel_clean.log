@@ -1,0 +1,36 @@
+$ sudo apt-get -s dist-upgrade  (план, без применения)
+--- начало списка обновляемых пакетов ---
+3:Следующие пакеты будут ОБНОВЛЕНЫ:
+Чтение списков пакетов...
+Построение дерева зависимостей...
+Следующие пакеты будут ОБНОВЛЕНЫ:
+  7-zip
+  NetworkManager
+  NetworkManager-adsl
+  NetworkManager-bluetooth
+  NetworkManager-daemon
+  NetworkManager-l2tp
+  NetworkManager-l2tp-gtk-common
+...
+--- итог плана ---
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Fatal, conflicts violated libmjpegtools2.2
+E: Conf Broken libksba8
+E: Conf Broken libmjpegtools2.2
+E: Conf Broken fonts-ttf-google-noto-emoji
+--- количество упомянутых пакетов в списке обновления ---
+2286
+$ uname -r
+6.12.94-6.12-alt1
+$ du -sh /var/cache/apt/archives
+$ sudo apt-get clean
+[exit=0]
+$ du -sh /var/cache/apt/archives
+$ apt-cache policy kernel-image-un-def | head -8

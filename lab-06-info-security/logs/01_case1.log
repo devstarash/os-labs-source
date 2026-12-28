@@ -1,0 +1,96 @@
+$ mkdir -p /root/backup-m2; cp -a /etc/pam.d /etc/passwdqc.conf /etc/security /etc/login.defs /etc/openssh/sshd_config /root/backup-m2/; ls /root/backup-m2
+login.defs
+pam.d
+passwdqc.conf
+security
+sshd_config
+$ groupadd teachers; groupadd admins; getent group teachers admins
+teachers:x:1001:
+admins:x:1002:
+$ control tcb-hash-prefix help
+bcrypt_2b: prefix=$2b$ count=8 (4 - 31 limit)
+bcrypt_2y: prefix=$2y$ count=8 (4 - 31 limit)
+bcrypt_2a: prefix=$2a$ count=8 (4 - 31 limit)
+yescrypt: prefix=$y$ count=8 (0 - 11 limit)
+scrypt: prefix=$7$ count=8 (0 - 11 limit)
+gost_yescrypt: prefix=$gy$ count=8 (0 - 11 limit)
+sha256: prefix=$5$ count=10000 (1000 - 100000 limit)
+sha512: prefix=$6$ count=10000 (1000 - 100000 limit)
+default: hash prefix managed by libcrypt
+$ control tcb-hash-prefix gost_yescrypt
+$ control tcb-hash-prefix
+gost_yescrypt
+$ useradd ... ivanov petrov smirnov
+$ getent passwd ivanov petrov smirnov; id smirnov
+ivanov:x:1001:1003:Иванов И. И.:/home/ivanov:/bin/bash
+petrov:x:1002:1004:Петров П. П.:/home/petrov:/bin/bash
+smirnov:x:1003:1005:Смирнов С. С.:/home/smirnov:/bin/bash
+uid=1003(smirnov) gid=1005(smirnov) группы=1005(smirnov),10(wheel),1002(admins)
+$ cut -d: -f3 /etc/passwd | sort | uniq -d
+$ passwd ivanov (сильный пароль 17 символов, 3 класса)
+passwd: updating all authentication tokens for user ivanov.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 7 characters
+from all of these classes, or a password containing at least 8 characters
+from just 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 11 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Unite5able3faith".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ passwd petrov
+passwd: updating all authentication tokens for user petrov.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 7 characters
+from all of these classes, or a password containing at least 8 characters
+from just 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 11 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Debit5shawl7Kite".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ passwd smirnov
+passwd: updating all authentication tokens for user smirnov.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 7 characters
+from all of these classes, or a password containing at least 8 characters
+from just 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 11 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Blast9bad-lizard".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ passwd -S ivanov
+Password set, gost-yescrypt encryption.
+$ passwd -S snd  (аналог passwd -S user: пользователь, созданный при установке)
+Password set, yescrypt encryption.
+$ su - ivanov -c "ls /etc/tcb"
+ls: невозможно открыть каталог '/etc/tcb': Отказано в доступе
+rc=2

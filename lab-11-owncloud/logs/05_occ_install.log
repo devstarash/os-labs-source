@@ -1,0 +1,10 @@
+The process control (PCNTL) extensions are required in case you want to interrupt long running commands - see http://php.net/manual/en/book.pcntl.php
+ownCloud was successfully installed
+The process control (PCNTL) extensions are required in case you want to interrupt long running commands - see http://php.net/manual/en/book.pcntl.php
+  - installed: true
+  - first_install_version: 10.13.2.3
+  - version: 10.13.2.3
+  - versionstring: 10.13.2
+  - edition: Community
+The process control (PCNTL) extensions are required in case you want to interrupt long running commands - see http://php.net/manual/en/book.pcntl.php
+  - admin: admin

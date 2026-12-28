@@ -1,0 +1,32 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -qi bash | head -14
+Name        : bash
+Version     : 5.2.15
+Release     : alt1
+DistTag     : p11+348780.500.1.1
+Architecture: noarch
+Install Date: Вс 27 дек 2026 09:47:01
+Group       : Shells
+Size        : 0
+License     : None
+Signature   : RSA/SHA512, Пн 27 мая 2024 21:47:07, Key ID e1130f0e925e1ff4
+Source RPM  : bash-defaults-5.2.15-alt1.src.rpm
+Build Date  : Пн 27 мая 2024 21:47:05
+Build Host  : arseny-p11.hasher.altlinux.org
+Relocations : (not relocatable)
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -ql bash | head -12
+/bin/bash
+/bin/rbash
+/usr/bin/bashbug
+/usr/share/info/bash.info.xz
+/usr/share/man/man1/..1.xz
+/usr/share/man/man1/:.1.xz
+/usr/share/man/man1/[.1.xz
+/usr/share/man/man1/alias.1.xz
+/usr/share/man/man1/bash.1.xz
+/usr/share/man/man1/bash_builtins.1.xz
+/usr/share/man/man1/bashbug.1.xz
+/usr/share/man/man1/bg.1.xz
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -qf /bin/ls
+coreutils-9.4.0.75.7f2c97-alt1.aarch64
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -V bash; echo "rpm -V exit=$?"
+[33mrpm -V exit=0[0m

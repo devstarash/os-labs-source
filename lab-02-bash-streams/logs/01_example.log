@@ -1,0 +1,17 @@
+$ bash example.sh
+stdout: готово
+stderr: диагностика
+До export: нет
+После export: локальная
+Код отказа: 7
+ошибка задачи
+[exit=0]
+$ cat result.txt out.txt err.txt failure.err
+узел А\data
+готово
+диагностика
+ошибка задачи
+$ od -An -tx1 -c result.txt | head -3
+  d1  83  d0  b7  d0  b5  d0  bb  20  d0  90  5c  64  61  74  61
+ 321 203 320 267 320 265 320 273     320 220   \   d   a   t   a
+  0a

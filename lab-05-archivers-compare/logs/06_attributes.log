@@ -1,0 +1,56 @@
+=== исходный symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+=== restore/tar symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/tar/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/tar/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== restore/gzip symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/gzip/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/gzip/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== restore/bzip2 symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/bzip2/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/bzip2/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== restore/xz symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/xz/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/xz/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== restore/zip symlink ===
+-rw-r--r-- 1 snd snd 413 дек 27 11:21 restore/zip/source/nested/link-to-document_1.txt
+restore/zip/source/nested/link-to-document_1.txt: Unicode text, UTF-8 text
+=== restore/zstd symlink ===
+lrwxrwxrwx 1 snd snd 27 дек 27 11:22 restore/zstd/source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+restore/zstd/source/nested/link-to-document_1.txt: symbolic link to ../documents/document_1.txt
+=== private.txt права ===
+-rw-r----- 1 snd snd 69 дек 27 11:22 source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/tar/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/gzip/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/bzip2/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/xz/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/zip/source/documents/private.txt
+-rw-r----- 1 snd snd 69 дек 27 11:22 restore/zstd/source/documents/private.txt
+=== scripts/*.sh права ===
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- tar ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- gzip ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- bzip2 ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- xz ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- zip ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh
+--- zstd ---
+итого 8
+-rwxr-xr-x 1 snd snd 77 дек 27 11:22 backup.sh
+-rwxr-xr-x 1 snd snd 48 дек 27 11:22 check-network.sh

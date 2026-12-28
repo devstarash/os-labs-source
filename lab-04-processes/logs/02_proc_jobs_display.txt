@@ -1,0 +1,35 @@
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ grep -E "^(Name|State|Pid|PPid|Uid|Threads):" "/proc/$pid_sleep/status"
+Name:	sleep
+State:	S (sleeping)
+Pid:	15569
+PPid:	15564
+Uid:	1000	1000	1000	1000
+Threads:	1
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ tr "\0" " " < "/proc/$pid_sleep/cmdline"; echo
+sleep 7200 
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ readlink "/proc/$pid_sleep/exe"
+/usr/bin/sleep
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ sleep 7200
+^Z
+[2]+  Остановлен    sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Остановлено  sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Остановлено  sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ bg %2
+[2]+ sleep 7200 &
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Запущен          sleep 7200 &
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p 15605 -o pid,ppid,stat,args
+    PID    PPID STAT COMMAND
+  15605   15564 S    sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ fg %2
+sleep 7200
+^C
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l
+[1]+ 15569 Запущен          sleep 7200 &
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p 15605 -o pid,stat,args
+    PID STAT COMMAND

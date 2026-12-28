@@ -1,0 +1,12 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ curl -sS -x http://127.0.0.1:8001 https://download.owncloud.com/server/stable/owncloud-10.13.2.tar.bz2 -o downloads/owncloud-10.13.2.tar.bz2
+proxy: http=200 size=58587102 time=33.200656s speed=1764637B/s
+итого 56M
+-rw-r--r-- 1 snd snd 56M дек 27 11:51 owncloud-10.13.2.tar.bz2
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ сравнение скорости (direct/proxy через /dev/null)
+direct: http=200 size=58587102 time=37.376575s speed=1567482B/s
+proxy:  http=200 size=58587102 time=32.622876s speed=1795890B/s
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ grep download.owncloud.com logs/console.log
+[32m261227085119.689 8001 00000 - 127.0.0.1:59524 167.233.14.167:443 1169 58781247 0 CONNECT download.owncloud.com:443 HTTP/1.1[0m
+[32m261227085229.713 8001 00000 - 127.0.0.1:47680 167.233.14.167:443 1169 58781378 0 CONNECT download.owncloud.com:443 HTTP/1.1[0m

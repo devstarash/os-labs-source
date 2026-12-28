@@ -1,0 +1,17 @@
+Размер исходного каталога source (байт): 12250436
+=== archive-sizes.csv ===
+Архив                       Размер_байт
+archives/test-data.tar      12400640
+archives/test-data.tar.bz2  10567790
+archives/test-data.tar.gz   10558683
+archives/test-data.tar.xz   10505468
+archives/test-data.tar.zst  10514109
+archives/test-data.zip      10644366
+=== compression-ratio.csv ===
+Архив              Размер_байт  Коэффициент_сжатия_процентов
+test-data.tar      12400640     101.23
+test-data.tar.bz2  10567790     86.26
+test-data.tar.gz   10558683     86.19
+test-data.tar.xz   10505468     85.76
+test-data.tar.zst  10514109     85.83
+test-data.zip      10644366     86.89

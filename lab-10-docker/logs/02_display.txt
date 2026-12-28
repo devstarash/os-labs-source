@@ -1,0 +1,17 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ docker run -it --name lab-docker-ubuntu ubuntu
+[1;31mroot@25a869ca983c:/# echo "Данные внутри контейнера" > /root/container-file.txt[0m
+[1;31mroot@25a869ca983c:/# cat /root/container-file.txt[0m
+[32mДанные внутри контейнера[0m
+[1;31mroot@25a869ca983c:/# ls -l /root/container-file.txt[0m
+-rw-r--r-- 1 root root 47 Dec 27 08:34 /root/container-file.txt
+[1;31mroot@25a869ca983c:/# exit[0m
+exit
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ docker ps -aqf name=lab-docker-ubuntu
+25a869ca983c
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ docker ps -a
+CONTAINER ID   IMAGE     STATUS                    NAMES
+[32m25a869ca983c   ubuntu    Exited (0) 1 second ago   lab-docker-ubuntu[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ docker diff lab-docker-ubuntu
+C /root
+A /root/container-file.txt
+A /root/.bash_history

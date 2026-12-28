@@ -1,0 +1,13 @@
+# Обход ошибки GPG (fchown EPERM в данной среде): добавляем remote без локальной проверки GPG
+$ flatpak --user remote-delete flathub --force || true
+$ flatpak --user remote-add --if-not-exists --no-gpg-verify flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+ошибка: GPG: fchown: Операция не позволена
+[exit=1]
+$ flatpak --user remotes
+flathub	no-gpg-verify
+$ flatpak --user remote-ls flathub | grep -i videolan | head -5
+VLC	org.videolan.VLC		stable
+bdj	org.videolan.VLC.Plugin.bdj		3-25.08
+fdkaac	org.videolan.VLC.Plugin.fdkaac		3-25.08
+makemkv	org.videolan.VLC.Plugin.makemkv		3-25.08
+pause_click	org.videolan.VLC.Plugin.pause_click		3-25.08

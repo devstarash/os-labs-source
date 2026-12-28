@@ -1,0 +1,81 @@
+$ epm search gparted
+ $ apt-cache search -- gparted | grep -E -i  -- "(gparted)"
+gparted - GParted Partition Editor
+$ epm info gparted
+ $ rpm -qi gparted
+Name        : gparted
+Version     : 1.8.0
+Release     : alt1
+DistTag     : p11+406397.100.2.1
+Architecture: aarch64
+Install Date: Вс 27 дек 2026 09:50:33
+Group       : System/Configuration/Hardware
+Size        : 8311361
+License     : GPL-2.0-or-later
+Signature   : RSA/SHA512, Чт 29 янв 2026 00:21:39, Key ID e1130f0e925e1ff4
+Source RPM  : gparted-1.8.0-alt1.src.rpm
+Build Date  : Чт 29 янв 2026 00:21:27
+Build Host  : aris-p11.hasher.altlinux.org
+Relocations : (not relocatable)
+Packager    : Yuri N. Sedunov <aris@altlinux.org>
+Vendor      : ALT Linux Team
+URL         : http://gparted.sourceforge.net/
+Summary     : Редактор разделов GParted
+Description :
+GParted - GParted Partition Editor. Он использует libparted для
+обнаружения и манипуляций с устройствами и таблицами разделов, а также
+некоторые (необязательные) инструменты (не включенные в libparted),
+обеспечивающие поддержку файловых систем. Эти необязательные пакеты
+обнаруживаются во время выполнения и не требуют пересборки GParted.
+$ epm list | head -10
+ $ rpm -qa
+libevince-48.1-alt1.aarch64
+javapackages-filesystem-6.4.1-alt2.noarch
+libarchive13-3.8.5-alt1.aarch64
+libnumbertext-1.0.10-alt1.aarch64
+fwupd-efi-1.8-alt2.aarch64
+p11-kit-server-0.26.2-alt3.g0eedd4d.aarch64
+tesseract-langpack-ru-4.1.0-alt1.noarch
+systemd-utils-filetriggers-257.9-alt1.noarch
+alt-os-release-0.3.0-alt1.noarch
+$ epm play --list-all | head -40
+Available applications (for current arch aarch64):
+  aksusbd                   - Sentinel LDK daemon (HASP) from the official site
+  angie                     - ANGIE (a web server, that was forked from nginx) from the official site
+  assistant                 - Assistant (Ассистент) from the official site
+  brave                     - Brave browser from the official site
+  brew                      - The missing package manager for macOS (or Linux)
+  clash-verge               - CClash Verge from the official site
+  clion                     - CLion - A cross-platform IDE for C and C++ from the official site
+  cnijfilter2               - IJ Printer Driver for Linux from the official site
+  cnrdrvcups-ufr2           - Canon UFR II Printer Driver for Linux from the official site
+  code                      - Visual Studio Code from the official site
+  codium                    - Codium from the official site
+  cursor                    - The AI-first Code Editor
+  datagrip                  - DataGrip - A powerful cross-platform tool for relational and NoSQL databases
+  deltachat                 - Delta Chat is a decentralized and secure messenger app
+  docker-desktop            - Docker Desktop from the official site
+  duplicati                 - Duplicati from the official site
+  fbreader                  - An ePub reader supporting Readium LCP DRM. Also opens fb2 and other formats. Free, fast, configurable
+  figma                     - Figma-linux - an unofficial Electron-based Figma desktop app for Linux
+  firefox-nightly           - Firefox nightly from the official site
+  freetube                  - The Private YouTube Client
+  gigaide                   - GIGA IDE CE — IDE based on IDEA/PyCharm
+  gitlab-runner             - Gitlab runner
+  goland                    - GoLand CE — IDE for Go developers
+  goofcord                  - The highly configurable and privacy minded discord client
+  headscale                 - An open source, self-hosted implementation of the Tailscale control server
+  hplip-plugin              - Binary plugin for HPs hplip printer driver library
+  idea-community            - IntelliJ IDEA Community Edition - The Leading Java and Kotlin IDE from the official site
+  idea                      - IntelliJ IDEA Ultimate - The Leading Java and Kotlin IDE from the official site
+  iptvnator                 - IPTV player from the official site
+  jellyfin-server           - Jellyfin is the volunteer-built media solution that puts you in control of your media.
+  jellyfin-web              - Web client for Jellyfin.
+  jetbrains-toolbox         - JetBrains Toolbox App from the official site
+  k3s                       - K3s - Lightweight Kubernetes from the official site
+  kubo                      - Kubo - An IPFS implementation in Go from the official site
+  librewolf                 - LibreWolf - a custom version of Firefox, focused on privacy, security and freedom
+  localsend                 - An open-source cross-platform alternative to AirDrop
+  lossless-cut              - The swiss army knife of lossless video/audio editing
+  lunacy                    - Lunacy - Graphic Design Editor
+  mattermost-desktop        - Mattermost Desktop application for Linux from the official site

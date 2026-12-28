@@ -1,0 +1,25 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ mkdir -p /root/backup-m2; cp -a /etc/pam.d /etc/passwdqc.conf /etc/security /etc/login.defs /etc/openssh/sshd_config /root/backup-m2/; ls /root/backup-m2
+login.defs
+pam.d
+passwdqc.conf
+security
+sshd_config
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ groupadd teachers; groupadd admins; getent group teachers admins
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ control tcb-hash-prefix help
+gost_yescrypt: prefix=$gy$ count=8 (0 - 11 limit)
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ control tcb-hash-prefix gost_yescrypt
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ control tcb-hash-prefix
+gost_yescrypt
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ useradd ... ivanov petrov smirnov
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ getent passwd ivanov petrov smirnov; id smirnov
+ivanov:x:1001:1003:Иванов И. И.:/home/ivanov:/bin/bash
+petrov:x:1002:1004:Петров П. П.:/home/petrov:/bin/bash
+smirnov:x:1003:1005:Смирнов С. С.:/home/smirnov:/bin/bash
+uid=1003(smirnov) gid=1005(smirnov) группы=1005(smirnov),10(wheel),1002(admins)
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ cut -d: -f3 /etc/passwd | sort | uniq -d
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ passwd -S ivanov
+[32mPassword set, gost-yescrypt encryption.[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ passwd -S snd  (аналог passwd -S user: пользователь, созданный при установке)
+[32mPassword set, yescrypt encryption.[0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-06-info-security[0m$ su - ivanov -c "ls /etc/tcb"
+[31mls: невозможно открыть каталог '/etc/tcb': Отказано в доступе[0m

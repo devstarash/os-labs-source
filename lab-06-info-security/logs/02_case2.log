@@ -1,0 +1,142 @@
+$ sudo sed -i ... /etc/passwdqc.conf; grep -E "^(min|enforce)=" /etc/passwdqc.conf
+min=disabled,disabled,12,12,12
+enforce=everyone
+$ echo "Kolokol2026" | pwqcheck -1 config=/etc/passwdqc.conf
+Bad passphrase (too short)
+rc=1
+$ echo "Kolokol-2026-Zima" | pwqcheck -1 config=/etc/passwdqc.conf
+OK
+rc=0
+$ echo "Kolokolchik2026" | pwqcheck -1 config=/etc/passwdqc.conf
+Bad passphrase (not enough different characters or classes)
+rc=1
+$ sudo passwd ivanov  (попытка слабого пароля Kolokol2026)
+passwd: updating all authentication tokens for user ivanov.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 12 characters
+from at least 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "humid+owe2Tale".
+
+Enter new password: Weak password: too short.
+Try again.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 12 characters
+from at least 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Hey6Mix_debtor".
+
+Enter new password: Weak password: too short.
+Try again.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 12 characters
+from at least 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Lay2minute6tube".
+
+Enter new password: passwd: Authentication token manipulation error.
+rc=1
+$ sudo passwd ivanov  (сильный пароль Novyy-2026-Zima)
+passwd: updating all authentication tokens for user ivanov.
+
+You can now choose the new password or passphrase.
+
+A valid password should be a mix of upper and lower case letters, digits, and
+other characters.  You can use a password containing at least 12 characters
+from at least 3 of these 4 classes.
+An upper case letter that begins the password and a digit that ends it do not
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Shy=Swift*kite".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ groupadd pw_users; usermod -aG pw_users ivanov petrov smirnov; install -Dm0660 -gpw_users /dev/null /etc/security/opasswd; chgrp pw_users /etc/security && chmod g+w /etc/security; ls -l /etc/security/opasswd
+drwxrwxr-x 7 root pw_users 4096 дек 27 11:55 /etc/security
+-rw-rw---- 1 root pw_users 0 дек 27 11:55 /etc/security/opasswd
+$ добавить pam_succeed_if и pam_pwhistory в /etc/pam.d/system-auth-local-only
+password	required	pam_passwdqc.so config=/etc/passwdqc.conf
+password	[success=1 default=ignore]	pam_succeed_if.so quiet user notingroup pw_users uid ne 0
+password	required	pam_pwhistory.so use_authtok enforce_for_root remember=5 retry=3
+password	required	pam_tcb.so use_authtok shadow fork nullok write_to=tcb prefix=$gy$ count=8
+$ passwd ivanov  P2->P3 (Tretiy-2026-Zima)
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "Shy*cobra5Pull".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ passwd ivanov  P3->P4 (Chetvertyy-2026-Zima)
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "bravo=Brave3solve".
+
+Enter new password: Re-type new password: passwd: all authentication tokens updated successfully.
+rc=0
+$ passwd ivanov  попытка вернуть P2 (Novyy-2026-Zima)
+count towards the number of character classes used.
+
+A passphrase should be of at least 3 words, 12 to 72 characters long, and
+contain enough different characters.
+
+Alternatively, if no one else can see your terminal now, you can pick this as
+your password: "edible4Burly-peach".
+
+Enter new password: Re-type new password: Password has been already used. Choose another.
+passwd: Authentication token manipulation error.
+rc=1
+$ sudo ls -l /etc/security/opasswd; sudo wc -l /etc/security/opasswd
+-rw-rw---- 1 root pw_users 239 дек 27 11:55 /etc/security/opasswd
+1 /etc/security/opasswd
+$ for u in ivanov petrov; do chage -M 90 -m 1 -W 7 $u; done; chage -l petrov
+Последний раз пароль был изменён				: дек 27, 2026
+Срок действия пароля истекает					: мар 27, 2027
+Пароль будет деактивирован через				: никогда
+Срок действия учётной записи истекает				: никогда
+Минимальное количество дней между сменой пароля			: 1
+Максимальное количество дней между сменой пароля		: 90
+Количество дней с предупреждением перед деактивацией пароля	: 7
+$ sudo chage -d 2026-01-01 petrov; sudo chage -l petrov | head -6
+Последний раз пароль был изменён				: янв 01, 2026
+Срок действия пароля истекает					: апр 01, 2026
+Пароль будет деактивирован через				: никогда
+Срок действия учётной записи истекает				: никогда
+Минимальное количество дней между сменой пароля			: 1
+Максимальное количество дней между сменой пароля		: 90

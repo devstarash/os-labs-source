@@ -1,0 +1,2 @@
+direct: http=200 size=58587102 time=37.376575s speed=1567482B/s
+proxy:  http=200 size=58587102 time=32.622876s speed=1795890B/s

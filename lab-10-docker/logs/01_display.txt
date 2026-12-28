@@ -1,0 +1,18 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ sudo usermod -aG docker snd
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ getent group docker
+docker:x:945:snd
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ sudo -u snd bash -lc "id | tr ... ; docker ps"   # новое вошедшее в сеанс окружение с группой docker
+uid=1000(snd)
+gid=1000(snd)
+группы=1000(snd),10(wheel),14(uucp),19(proc),22(cdrom),36(vmusers),71(floppy),80(cdwriter),81(audio),83(radio),100(users),945(docker),951(usershares),962(xgrp),963(scanner),976(fuse),980(camera),993(video)
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ sudo -u snd bash -lc "docker pull ubuntu"
+Using default tag: latest
+latest: Pulling from library/ubuntu
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:latest
+docker.io/library/ubuntu:latest
+[exit=0]
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-10-docker[0m$ sudo -u snd bash -lc "docker images"
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+ubuntu:latest   0451ca0f4ace        121MB             0B        

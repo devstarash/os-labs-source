@@ -1,0 +1,25 @@
+$ проверка восстановления стенда
+$ grep -E "^(auth|account|password)" /etc/pam.d/system-auth-local-only
+auth		required	pam_tcb.so shadow fork nullok
+account		required	pam_tcb.so shadow fork
+password	required	pam_passwdqc.so config=/etc/passwdqc.conf
+password	required	pam_tcb.so use_authtok shadow fork nullok write_to=tcb
+$ cat /etc/pam.d/sshd
+#%PAM-1.0
+auth		required	pam_userpass.so
+auth		include		common-login-use_first_pass
+account		include		common-login
+password	include		common-login
+session		include		common-login
+$ sudo /usr/sbin/sshd -t && sudo systemctl restart sshd
+sshd -t rc=0
+active
+$ ls -ld /etc/security /etc/security/opasswd 2>&1
+drwxr-xr-x 7 root root 4096 дек 27 09:48 /etc/security
+ls: невозможно получить доступ к '/etc/security/opasswd': Нет такого файла или каталога
+$ grep -nE "mydisk|my_lv|my_raid" /etc/fstab || echo "fstab чистый"
+fstab чистый
+$ sshpass -p <...> ssh ivanov@127.0.0.1 echo RESTORED_OK
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+RESTORED_OK
+ivanov

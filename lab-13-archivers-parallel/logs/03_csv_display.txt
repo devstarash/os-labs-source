@@ -1,0 +1,22 @@
+[1;32msnd@host-4[0m:[1;34m~/archivers-parallel[0m$ column -s ";" -t ~/archivers-parallel/results.csv
+file;program;mode;threads;real_s;user_s;sys_s;size_bytes;ratio_percent
+filezero;gzip;single;1;0.64;0.60;0.03;101800;0.10
+filezero;pigz;multi;4;0.14;0.39;0.07;114426;0.11
+filezero;bzip2;single;1;1.15;1.10;0.05;113;0.00
+filezero;pbzip2;multi;4;0.36;1.20;0.10;5615;0.01
+filezero;xz;single;1;1.56;1.49;0.07;15388;0.01
+filezero;pixz;multi;4;0.60;1.51;0.25;16048;0.02
+filezero;7z;single;1;2.50;2.37;0.12;15464;0.01
+filezero;7z;multi;4;0.94;1.33;0.18;15464;0.01
+filezero;zstd;single;1;0.03;0.03;0.03;3307;0.00
+filezero;zstd;multi;4;0.02;0.03;0.03;3307;0.00
+filernd;gzip;single;1;3.40;3.27;0.13;104874252;100.02
+filernd;pigz;multi;4;0.89;3.06;0.21;104889626;100.03
+filernd;bzip2;single;1;14.41;14.01;0.39;105322875;100.44
+filernd;pbzip2;multi;4;5.88;19.27;1.54;105326167;100.45
+filernd;xz;single;1;47.69;46.36;1.32;104862856;100.01
+filernd;pixz;multi;4;16.05;45.22;2.78;104862684;100.00
+filernd;7z;single;1;43.33;42.01;1.26;104864212;100.01
+filernd;7z;multi;4;9.00;16.02;0.99;104864212;100.01
+filernd;zstd;single;1;0.07;0.07;0.08;104860014;100.00
+filernd;zstd;multi;4;0.08;0.08;0.09;104860014;100.00

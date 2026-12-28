@@ -1,0 +1,12 @@
+[31m--- ssh smirnov code=000000 rc=255 ---[0m
+(smirnov@127.0.0.1) Password: 
+(smirnov@127.0.0.1) Verification code: 
+(smirnov@127.0.0.1) Password: 
+--- ssh smirnov code=473722 rc=0 ---
+(smirnov@127.0.0.1) Password: 
+(smirnov@127.0.0.1) Verification code: 
+[32mTOTP_LOGIN_OK[0m
+smirnov
+[31mдек 27 12:00:35 host-4 sshd(pam_google_auth)[79560]: Invalid verification code for smirnov[0m
+[32mдек 27 12:01:00 host-4 sshd(pam_google_auth)[79604]: Accepted google_authenticator for smirnov[0m
+[32mдек 27 12:01:00 host-4 sshd[79602]: Accepted keyboard-interactive/pam for smirnov from 127.0.0.1[0m

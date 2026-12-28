@@ -1,0 +1,12 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ sudo diff -u /root/packages-before.txt /root/packages-after.txt  # изменённые строки
+[32m+alien-8.95.9-alt4.noarch[0m
+[32m+caca-utils-0.99.20.3.1-alt0.3.aarch64[0m
+[32m+imlib2-1.12.3-alt1.aarch64[0m
+[31m-libcaca-0.99-alt23.aarch64[0m
+[32m+libcaca-0.99.20.3.1-alt0.3.aarch64[0m
+[32m+libid3tag-0.16.4-alt1.aarch64[0m
+[32m+libraw-0.21.5-alt1.aarch64[0m
+[32m+neofetch-7.1.0-alt5.noarch[0m
+[32m+xdotool-20160805.1-alt1.aarch64[0m
+
+Всего изменённых строк: 9

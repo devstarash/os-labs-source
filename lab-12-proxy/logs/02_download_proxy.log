@@ -1,0 +1,11 @@
+proxy: http=200 size=58587102 time=33.200656s speed=1764637B/s
+итого 56M
+-rw-r--r-- 1 snd snd 56M дек 27 11:51 owncloud-10.13.2.tar.bz2
+$ tar -tjf downloads/owncloud-10.13.2.tar.bz2 | head -3
+owncloud/
+owncloud/AUTHORS
+owncloud/occ
+$ bzip2 -t downloads/owncloud-10.13.2.tar.bz2; echo rc=$?
+rc=0
+$ sha256sum downloads/owncloud-10.13.2.tar.bz2
+286f768d78374d2652693475a662fd915c32498bb80e58510fad936a4d61c159  /home/snd/labs/lab-12-proxy/downloads/owncloud-10.13.2.tar.bz2

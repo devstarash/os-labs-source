@@ -1,0 +1,30 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo mkfs.ext4 -F /dev/loop0p1
+mke2fs 1.47.1 (20-May-2024)
+Discarding device blocks:      0/261120             done                            
+Creating filesystem with 261120 1k blocks and 65280 inodes
+Filesystem UUID: 9abb3717-af81-4df6-9fde-27414ba213df
+Superblock backups stored on blocks: 
+	8193, 24577, 40961, 57345, 73729, 204801, 221185
+
+Allocating group tables:  0/32     done                            
+Writing inode tables:  0/32     done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information:  0/32     done
+...
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo mkdir -p /mnt/mydisk
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo mount /dev/loop0p1 /mnt/mydisk
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ echo "Учебный файл ЛР6 $(date)" | sudo tee /mnt/mydisk/test.txt
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ df -h /mnt/mydisk
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/loop0p1       233M          78K  217M            1% /mnt/mydisk
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ ls -la /mnt/mydisk
+итого 18
+drwxr-xr-x 3 root root  1024 дек 27 11:29 .
+drwxr-xr-x 3 root root  4096 дек 27 11:29 ..
+drwx------ 2 root root 12288 дек 27 11:29 lost+found
+-rw-r--r-- 1 root root    63 дек 27 11:29 test.txt
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo blkid /dev/loop0p1
+/dev/loop0p1: UUID="9abb3717-af81-4df6-9fde-27414ba213df" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="e7a49f31-01"
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo blkid -s UUID -o value /dev/loop0p1
+9abb3717-af81-4df6-9fde-27414ba213df
+UUID раздела: 9abb3717-af81-4df6-9fde-27414ba213df

@@ -1,0 +1,30 @@
+You are required to change your password immediately (password expired).
+WARNING: Your password has expired.
+You must change your password now and login again!
+Changing password for petrov.
+Current password: 
+Enter new password: 
+Enter new password: 
+You are required to change your password immediately (password expired).
+WARNING: Your password has expired.
+You must change your password now and login again!
+Changing password for petrov.
+Current password: 
+Enter new password: 
+Enter new password: 
+You are required to change your password immediately (password expired).
+WARNING: Your password has expired.
+You must change your password now and login again!
+Changing password for petrov.
+Current password: 
+Enter new password: 
+Re-type new password: 
+[32mpasswd: all authentication tokens updated successfully.[0m
+Connection to 127.0.0.1 closed.
+You are required to change your password immediately (password expired).
+WARNING: Your password has expired.
+You must change your password now and login again!
+Changing password for petrov.
+Current password: 
+Enter new password: 
+Re-type new password: 

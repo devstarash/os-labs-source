@@ -1,0 +1,18 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-09-raid[0m$ sudo mdadm --detail /dev/md0 | head -25; sudo mdadm --detail /dev/md1 | head -25
+/dev/md0:
+        Raid Level : raid1
+        Array Size : 260096 (254.00 MiB 266.34 MB)
+      Raid Devices : 2
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+              Name : host-4:0  (local to host host-4)
+              UUID : 602ebd93:09ed78f6:619c8d36:4fbc6ae0
+/dev/md1:
+        Raid Level : raid5
+        Array Size : 518144 (506.00 MiB 530.58 MB)
+      Raid Devices : 3
+             State : clean 
+    Active Devices : 3
+   Working Devices : 3
+              Name : host-4:1  (local to host host-4)

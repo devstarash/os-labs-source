@@ -1,0 +1,31 @@
+$ flatpak --user update
+Поиск обновлений…
+
+Нечего выполнять.
+[exit=0]
+$ flatpak --user list
+Mesa	org.freedesktop.Platform.GL.default	26.2.8	25.08
+Mesa (Extra)	org.freedesktop.Platform.GL.default	26.2.8	25.08-extra
+Codecs Extra Extension	org.freedesktop.Platform.codecs-extra		25.08-extra
+Adwaita theme	org.kde.KStyle.Adwaita		5.15-25.08
+KDE Application Platform	org.kde.Platform		5.15-25.08
+QAdwaitaDecorations	org.kde.WaylandDecoration.QAdwaitaDecorations		5.15-25.08
+VLC	org.videolan.VLC	3.0.24	stable
+$ flatpak --user uninstall -y org.videolan.VLC
+
+
+ 1.	   	org.videolan.VLC	stable	r
+ 2.	   	org.videolan.VLC.Locale	stable	r
+
+
+Удаление 1/2…
+Удаление 2/2…
+Удаление завершено.
+[exit=0]
+$ flatpak --user list
+Mesa	org.freedesktop.Platform.GL.default	26.2.8	25.08
+Mesa (Extra)	org.freedesktop.Platform.GL.default	26.2.8	25.08-extra
+Codecs Extra Extension	org.freedesktop.Platform.codecs-extra		25.08-extra
+Adwaita theme	org.kde.KStyle.Adwaita		5.15-25.08
+KDE Application Platform	org.kde.Platform		5.15-25.08
+QAdwaitaDecorations	org.kde.WaylandDecoration.QAdwaitaDecorations		5.15-25.08

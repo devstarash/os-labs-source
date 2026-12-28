@@ -1,0 +1,31 @@
+tar: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+gzip: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+bzip2: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+xz: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+zip: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+zstd: проверено строк=226, OK/ЦЕЛ=226, ошибок=0
+=== примеры строк (tail -3) ===
+--- tar ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ
+--- gzip ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ
+--- bzip2 ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ
+--- xz ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ
+--- zip ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ
+--- zstd ---
+./nested/level1/level2/deep-file.txt: ЦЕЛ
+./scripts/backup.sh: ЦЕЛ
+./scripts/check-network.sh: ЦЕЛ

@@ -1,0 +1,14 @@
+$ (cd source; find . -type f -print0 | sort -z | xargs -0 sha256sum > ../results/source.sha256)
+$ head -n 10 results/source.sha256
+afa9dd08395ec567ab8c7d69b159b4c97e0d38b9c105c1b4b2833921ee68a34b  ./binary/random-10M.bin
+ad617e3edf9874dbb66919e185f1d4ec953f09dbc414b27176a713f7501de621  ./documents/document_100.txt
+50a6dcb7ba7f8db190650d4645bcae4c36bb49a36ce8e2668cc1b06f12a9e8ef  ./documents/document_101.txt
+035c3af16ff0d8596dba121fff2a8a9b46f67473ec3ccd37f32fe1fdd2933fe1  ./documents/document_102.txt
+f8287083b6d8089083a63280dd05a7d7e41dfafbc25c2906ed9ea1f3928bf3cc  ./documents/document_103.txt
+ca70a5447de1c1af603d1e13d918c5137e1e7834746a53a6fd8afa082c641b89  ./documents/document_104.txt
+6a32d121c5aef92ec2014a04b31ac864e4e5bdeda09408d12c6e16975f6bbf81  ./documents/document_105.txt
+afeb2ef60378ff68834277c474264af5d662be76331bad5304eefaf7bf4fcb0d  ./documents/document_106.txt
+f1715a93616a9c6c52312216844bbb0f6cb89f454c2c63789c173b118bec0675  ./documents/document_107.txt
+f17189a021324ce3a50d4166a146a48967cfb39dc9c2331aa03bd6bcfb6ece12  ./documents/document_108.txt
+$ wc -l results/source.sha256
+226 results/source.sha256

@@ -1,0 +1,158 @@
+$ grep -Ev "^#|^$" /etc/security/faillock.conf
+deny = 5
+fail_interval = 900
+unlock_time = 900
+$ grep -E "^(auth|account)" /etc/pam.d/system-auth-local-only
+auth		required	pam_faillock.so preauth
+auth		sufficient	pam_tcb.so shadow fork nullok
+auth		required	pam_faillock.so authfail
+account		required	pam_faillock.so
+account		required	pam_tcb.so shadow fork
+$ grep -E "^auth" /etc/pam.d/system-auth-use_first_pass-local-only
+auth		required	pam_faillock.so preauth
+auth		sufficient	pam_tcb.so shadow fork nullok use_first_pass
+auth		required	pam_faillock.so authfail
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+PAM_OK
+$ 5 раз: sshpass -p WrongPass ssh ivanov@127.0.0.1 true
+попытка 1: exit=0
+попытка 2: exit=0
+попытка 3: exit=0
+попытка 4: exit=0
+попытка 5: exit=0
+$ sshpass -p <верный> ssh ivanov@127.0.0.1 true  # после 5 неудач
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SHOULD_NOT_LOGIN
+rc=0
+$ sudo faillock --user ivanov
+ivanov:
+When                Type  Source                                           Valid
+$ journalctl -b | grep -E "pam_faillock|pam_tcb" | grep -v session | tail -n 5
+дек 27 11:57:12 host-4 sshd[78471]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:57:12 host-4 sshd[78481]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:57:13 host-4 sshd[78493]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:57:13 host-4 sshd[78503]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:57:13 host-4 sshd[78516]: pam_tcb(sshd:auth): Authentication passed for ivanov from (uid=0)
+$ sudo faillock --user ivanov --reset
+$ sudo faillock --user ivanov
+ivanov:
+When                Type  Source                                           Valid
+$ sshpass -p <верный> ssh ivanov@127.0.0.1 echo LOGIN_OK  # после reset
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+LOGIN_OK
+ivanov
+$ grep -E "^(auth|account)" /etc/pam.d/system-auth-local-only
+auth		required	pam_faillock.so preauth
+auth		sufficient	pam_tcb.so shadow fork nullok
+auth		[default=die]	pam_faillock.so authfail
+auth		required	pam_deny.so
+account		required	pam_faillock.so
+account		required	pam_tcb.so shadow fork
+$ grep -E "^auth" /etc/pam.d/system-auth-use_first_pass-local-only
+auth		required	pam_faillock.so preauth
+auth		sufficient	pam_tcb.so shadow fork nullok use_first_pass
+auth		[default=die]	pam_faillock.so authfail
+auth		required	pam_deny.so
+$ тест неверного пароля ivanov (1 попытка)
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+ssh: ivanov@127.0.0.1: Permission denied (publickey,password).
+rc=255
+$ sudo faillock --user ivanov
+ivanov:
+When                Type  Source                                           Valid
+2026-12-27 11:58:00 RHOST 127.0.0.1                                            V
+$ 5 неуспешных попыток входа ivanov по SSH
+попытка 1: exit=255
+попытка 2: exit=255
+попытка 3: exit=255
+попытка 4: exit=255
+попытка 5: exit=255
+$ sshpass -p <верный> ssh ivanov@127.0.0.1 echo LOGIN (после 5 неудач)
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+ssh: ivanov@127.0.0.1: Permission denied (publickey,password).
+rc=255
+$ sudo faillock --user ivanov
+ivanov:
+When                Type  Source                                           Valid
+2026-12-27 11:58:12 RHOST 127.0.0.1                                            V
+2026-12-27 11:58:16 RHOST 127.0.0.1                                            V
+2026-12-27 11:58:20 RHOST 127.0.0.1                                            V
+2026-12-27 11:58:25 RHOST 127.0.0.1                                            V
+2026-12-27 11:58:27 RHOST 127.0.0.1                                            V
+$ journalctl -b | grep -E "pam_faillock|pam_tcb" | grep -v session | tail -n 5
+дек 27 11:58:20 host-4 sshd[78865]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:58:25 host-4 sshd[78876]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:58:27 host-4 sshd[78885]: pam_tcb(sshd:auth): Authentication failed for ivanov from (uid=0)
+дек 27 11:58:27 host-4 sshd[78885]: pam_faillock(sshd:auth): Consecutive login failures for user ivanov account temporarily locked
+дек 27 11:58:31 host-4 sshd[78896]: pam_tcb(sshd:auth): Authentication passed for ivanov from (uid=0)
+$ sudo faillock --user ivanov --reset
+$ sudo faillock --user ivanov
+ivanov:
+When                Type  Source                                           Valid
+$ sshpass -p <верный> ssh ivanov@127.0.0.1 echo LOGIN_OK (после reset)
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+LOGIN_OK
+ivanov
+$ echo "@teachers - maxlogins 2" | sudo tee /etc/security/limits.d/50-teachers.conf
+@teachers - maxlogins 2
+$ grep -rl pam_limits /etc/pam.d/
+/etc/pam.d/system-auth-common
+/etc/pam.d/runuser
+$ три одновременных SSH-сеанса petrov
+--- содержимое первых двух сеансов ---
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SESSION1
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SESSION2
+--- третья попытка ---
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SESSION3
+third_rc=0
+--- who ---
+snd      seat0        2026-12-27 11:41 (login screen)
+snd      tty2         2026-12-27 11:41 (tty2)
+$ три одновременных интерактивных SSH-сеанса petrov (с TTY: ssh -tt)
+--- who ---
+snd      seat0        2026-12-27 11:41 (login screen)
+snd      tty2         2026-12-27 11:41 (tty2)
+petrov   pts/1        2026-12-27 11:59 (127.0.0.1)
+petrov   pts/3        2026-12-27 11:59 (127.0.0.1)
+--- первые два сеанса (начало вывода) ---
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SESSION1
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+SESSION2
+--- третья попытка ---
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+There were too many logins for 'petrov'.
+Last login: Sun Dec 27 11:59:22 2026 from 127.0.0.1
+Connection to 127.0.0.1 closed.
+third_rc=254
+$ cat > /etc/issue.net ... ; echo "Banner /etc/issue.net" >> /etc/openssh/sshd_config; sshd -t && systemctl restart sshd
+sshd -t rc=0
+active
+$ grep -rl pam_lastlog /etc/pam.d/
+(нет pam_lastlog; Last login выводит sshd)
+$ SSH ivanov: баннер до входа, Last login после входа
+Warning: Permanently added '127.0.0.1' (ED25519) to the list of known hosts.
+ГИС «Электронный дневник». Доступ только для уполномоченных пользователей.
+Действия пользователей регистрируются.
+LOGGED_IN
+Connection to 127.0.0.1 closed.
+$ TMOUT в /etc/profile.d/zz-tmout.sh
+TMOUT=900
+readonly TMOUT
+export TMOUT
+$ интерактивный SSH ivanov: echo $TMOUT; TMOUT=0; exit
+Действия пользователей регистрируются.
+Last login: Sun Dec 27 11:59:36 2026 from 127.0.0.1
+echo TMOUT=$TMOUT
+TMOUT=0
+exit
+[32m[ivanov@host-4 ~]$ [0mecho TMOUT=$TMOUT
+TMOUT=900
+[32m[ivanov@host-4 ~]$ [0mTMOUT=0
+-bash: TMOUT: переменная только для чтения
+[32m[ivanov@host-4 ~]$ [0mexit
+выход
+Connection to 127.0.0.1 closed.

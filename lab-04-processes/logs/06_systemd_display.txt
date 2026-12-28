@@ -1,0 +1,27 @@
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p 1 -o pid,ppid,comm,args
+    PID    PPID COMMAND         COMMAND
+      1       0 systemd         /sbin/init splash
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ systemctl get-default
+graphical.target
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ systemctl show systemd-journald.service -p ActiveState -p MainPID
+MainPID=578
+ActiveState=active
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ systemctl status systemd-journald.service --no-pager | head -n 14
+● systemd-journald.service - Journal Service
+     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
+     Active: active (running) since Sun 2026-12-27 10:28:18 MSK; 33min ago
+ Invocation: c2bed0b6c71b4f7eb63a7d6ef10cc92d
+TriggeredBy: ● systemd-journald-dev-log.socket
+             ● systemd-journald.socket
+             ● systemd-journald-audit.socket
+       Docs: man:systemd-journald.service(8)
+             man:journald.conf(5)
+   Main PID: 578 (systemd-journal)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 4355)
+   FD Store: 97 (limit: 4224)
+     Memory: 15.9M (peak: 21.6M)
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ mp=$(systemctl show systemd-journald.service -p MainPID --value); ps -p "$mp" -o pid,ppid,user,stat,args
+    PID    PPID USER     STAT COMMAND
+    578       1 root     Ss   /usr/lib/systemd/systemd-journald
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l

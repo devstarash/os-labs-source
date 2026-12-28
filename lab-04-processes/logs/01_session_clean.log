@@ -1,0 +1,197 @@
+__PROMPT__ export PS1='__PROMPT__ '; stty echo; cd ~; mkdir -p ~/lab-processes; cd ~/lab-processes
+__PROMPT__ cat /etc/os-release
+NAME=ALT
+VERSION=11.2
+ID=altlinux
+VERSION_ID=11.2
+VERSION_CODENAME=prometheus
+PRETTY_NAME="ALT Workstation 11.2 (Prometheus)"
+ANSI_COLOR="1;33"
+CPE_NAME="cpe:/o:alt:workstation:11.2"
+BUILD_ID="Workstation 11.2"
+HOME_URL="https://basealt.ru/"
+BUG_REPORT_URL="https://bugs.altlinux.org/"
+DOCUMENTATION_URL="https://docs.altlinux.org/"
+SUPPORT_URL="https://support.basealt.ru/"
+VARIANT="Workstation"
+VARIANT_ID=workstation
+LOGO=alt-distro-logo
+ALT_BRANCH_ID=p11
+__PROMPT__ echo "PID оболочки: $$"
+PID оболочки: 15564
+__PROMPT__ ps -p $$ -o pid,ppid,user,tty,stat,comm
+    PID    PPID USER     TT       STAT COMMAND
+  15564   15562 snd      pts/0    Ss   bash
+__PROMPT__ sleep 7200 &
+[1] 15569
+__PROMPT__ pid_sleep=$!; echo "PID sleep: $pid_sleep"
+PID sleep: 15569
+__PROMPT__ ps -p "$$,$pid_sleep" -o pid,ppid,user,tty,stat,etime,time,args
+    PID    PPID USER     TT       STAT     ELAPSED     TIME COMMAND
+  15564   15562 snd      pts/0    Ss         00:00 00:00:00 bash --norc --noprof
+  15569   15564 snd      pts/0    S          00:00 00:00:00 sleep 7200
+__PROMPT__ ps -ef --forest | grep -E "bash|sleep" | grep -v grep | head -12
+snd         1797    1719  0 10:29 ?        00:00:00  |   \_ /bin/bash /usr/bin/gnome-legacy-theme-switcher daemon
+snd         1827    1797  0 10:29 ?        00:00:00  |   |   \_ /bin/bash /usr/bin/gnome-legacy-theme-switcher daemon
+snd        15326    6689  0 11:00 ?        00:00:00  |   |       \_ /bin/bash -c L=/home/snd/labs/lab-03-alt-packages; { echo '$ flatpak --user install -y flathub org.videolan.VLC'; timeout 900 flatpak --user install -y flathub org.videolan.VLC 2>&1; echo "[exit=$?]"; echo '$ flatpak --user list'; flatpak --user list 2>&1; } > $L/logs/07_flatpak_install.log 2>&1
+snd        15564   15562  0 11:01 pts/0    00:00:00  |   |           |   \_ bash --norc --noprofile -i
+snd        15569   15564  0 11:01 pts/0    00:00:00  |   |           |       \_ sleep 7200
+__PROMPT__ ps -p $$ -o pid,ppid,comm
+    PID    PPID COMMAND
+  15564   15562 bash
+__PROMPT__ p=$$; while [ "$p" -gt 1 ]; do ps -p $p -o pid,ppid,comm --no-headers; p=$(ps -p $p -o ppid= | tr -d " "); done; ps -p 1 -o pid,ppid,comm --no-headers
+  15564   15562 bash
+  15562   15552 python3
+  15552    6689 bash
+   6689    6126 opencode-pty
+   6126    1719 opencode
+   1719       1 systemd
+      1       0 systemd
+__PROMPT__ grep -E "^(Name|State|Pid|PPid|Uid|Threads):" "/proc/$pid_sleep/status"
+Name:	sleep
+State:	S (sleeping)
+Pid:	15569
+PPid:	15564
+Uid:	1000	1000	1000	1000
+Threads:	1
+__PROMPT__ tr "\0" " " < "/proc/$pid_sleep/cmdline"; echo
+sleep 7200 
+__PROMPT__ readlink "/proc/$pid_sleep/exe"
+/usr/bin/sleep
+__PROMPT__ sleep 7200
+^Z
+[2]+  Остановлен    sleep 7200
+__PROMPT__ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Остановлено  sleep 7200
+__PROMPT__ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Остановлено  sleep 7200
+__PROMPT__ bg %2
+[2]+ sleep 7200 &
+__PROMPT__ jobs -l
+[1]- 15569 Запущен          sleep 7200 &
+[2]+ 15605 Запущен          sleep 7200 &
+__PROMPT__ ps -p 15605 -o pid,ppid,stat,args
+    PID    PPID STAT COMMAND
+  15605   15564 S    sleep 7200
+__PROMPT__ fg %2
+sleep 7200
+^C
+__PROMPT__ jobs -l
+[1]+ 15569 Запущен          sleep 7200 &
+__PROMPT__ ps -p 15605 -o pid,stat,args
+    PID STAT COMMAND
+__PROMPT__ ps -p "$pid_sleep" -o pid,ppid,stat,etime,time,args
+    PID    PPID STAT     ELAPSED     TIME COMMAND
+  15569   15564 S          00:03 00:00:00 sleep 7200
+__PROMPT__ kill -STOP "$pid_sleep"
+__PROMPT__ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+  15569 T    sleep 7200
+
+[1]+  Остановлен    sleep 7200
+__PROMPT__ kill -CONT "$pid_sleep"
+__PROMPT__ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+  15569 S    sleep 7200
+__PROMPT__ kill -TERM "$pid_sleep"
+__PROMPT__ wait "$pid_sleep"; echo "Код ожидания: $?"
+[1]+  Завершено      sleep 7200
+Код ожидания: 143
+__PROMPT__ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+__PROMPT__ test -d "/proc/$pid_sleep" && echo "Есть" || echo "Нет"
+Нет
+__PROMPT__ sleep 7200 &
+[1] 15618
+__PROMPT__ pid_force=$!
+__PROMPT__ kill -KILL "$pid_force"
+__PROMPT__ wait "$pid_force"; echo "Код ожидания: $?"
+[1]+  Убито              sleep 7200
+Код ожидания: 137
+__PROMPT__ sleep 7200 &
+[1] 15620
+__PROMPT__ pid_idle=$!
+__PROMPT__ yes > /dev/null &
+[2] 15621
+__PROMPT__ pid_cpu=$!
+__PROMPT__ top -b -n 2 -d 1 -p "$pid_idle,$pid_cpu" | tail -n 14
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       20   0    5664   3940   3828 R 100,0   0,1   0:00.40 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+top - 11:01:26 up 33 min,  1 user,  load average: 1,91, 0,83, 0,55
+Tasks: 2 total, 1 running, 1 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%CPU(s): 53,7 us, 18,9 sy,  0,0 ni, 27,2 id,  0,3 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :   3909,4 total,    139,8 free,   1617,3 used,   2382,6 buff/cache     
+MiB Swap:   7818,0 total,   7793,3 free,     24,7 used.   2292,0 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       20   0    5664   3940   3828 R  99,7   0,1   0:01.40 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+__PROMPT__ renice -n 10 -p "$pid_cpu"
+15621 (process ID) old priority 0, new priority 10
+__PROMPT__ ps -p "$pid_idle,$pid_cpu" -o pid,ni,pri,stat,pcpu,time,comm
+    PID  NI PRI STAT %CPU     TIME COMMAND
+  15620   0  19 S     0.0 00:00:00 sleep
+  15621  10   9 RN   98.7 00:00:01 yes
+__PROMPT__ top -b -n 2 -d 1 -p "$pid_idle,$pid_cpu" | tail -n 14
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       30  10    5664   3940   3828 R  94,7   0,1   0:01.90 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+top - 11:01:28 up 33 min,  1 user,  load average: 2,00, 0,86, 0,56
+Tasks: 2 total, 1 running, 1 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%CPU(s): 41,5 us, 18,5 sy, 11,9 ni, 28,1 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :   3909,4 total,    102,2 free,   1667,7 used,   2370,1 buff/cache     
+MiB Swap:   7818,0 total,   7791,5 free,     26,5 used.   2241,7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       30  10    5664   3940   3828 R 100,0   0,1   0:02.91 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+__PROMPT__ nice -n 5 sleep 7200 &
+[3] 15634
+__PROMPT__ pid_nice=$!
+__PROMPT__ ps -p "$pid_idle,$pid_nice" -o pid,ni,stat,comm
+    PID  NI STAT COMMAND
+  15620   0 S    sleep
+  15634   5 SN   sleep
+__PROMPT__ kill -TERM "$pid_idle" "$pid_cpu" "$pid_nice"
+__PROMPT__ wait "$pid_idle" "$pid_cpu" "$pid_nice"; echo "wait_rc=$?"
+[1]   Завершено      sleep 7200
+[2]-  Завершено      yes > /dev/null
+[3]+  Завершено      nice -n 5 sleep 7200
+wait_rc=143
+__PROMPT__ jobs -l
+__PROMPT__ ps -p 1 -o pid,ppid,comm,args
+    PID    PPID COMMAND         COMMAND
+      1       0 systemd         /sbin/init splash
+__PROMPT__ systemctl get-default
+graphical.target
+__PROMPT__ systemctl show systemd-journald.service -p ActiveState -p MainPID
+MainPID=578
+ActiveState=active
+__PROMPT__ systemctl status systemd-journald.service --no-pager | head -n 14
+● systemd-journald.service - Journal Service
+     Loaded: loaded (/usr/lib/systemd/system/systemd-journald.service; static)
+     Active: active (running) since Sun 2026-12-27 10:28:18 MSK; 33min ago
+ Invocation: c2bed0b6c71b4f7eb63a7d6ef10cc92d
+TriggeredBy: ● systemd-journald-dev-log.socket
+             ● systemd-journald.socket
+             ● systemd-journald-audit.socket
+       Docs: man:systemd-journald.service(8)
+             man:journald.conf(5)
+   Main PID: 578 (systemd-journal)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 4355)
+   FD Store: 97 (limit: 4224)
+     Memory: 15.9M (peak: 21.6M)
+__PROMPT__ mp=$(systemctl show systemd-journald.service -p MainPID --value); ps -p "$mp" -o pid,ppid,user,stat,args
+    PID    PPID USER     STAT COMMAND
+    578       1 root     Ss   /usr/lib/systemd/systemd-journald
+__PROMPT__ jobs -l
+__PROMPT__ exit
+exit

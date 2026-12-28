@@ -1,0 +1,29 @@
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ top -b -n 2 -d 1 -p "$pid_idle,$pid_cpu" | tail -n 14
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       30  10    5664   3940   3828 R  94,7   0,1   0:01.90 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+top - 11:01:28 up 33 min,  1 user,  load average: 2,00, 0,86, 0,56
+Tasks: 2 total, 1 running, 1 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%CPU(s): 41,5 us, 18,5 sy, 11,9 ni, 28,1 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :   3909,4 total,    102,2 free,   1667,7 used,   2370,1 buff/cache     
+MiB Swap:   7818,0 total,   7791,5 free,     26,5 used.   2241,7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  15621 snd       30  10    5664   3940   3828 R 100,0   0,1   0:02.91 yes
+  15620 snd       20   0    5664   4056   3952 S   0,0   0,1   0:00.00 sleep
+
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ nice -n 5 sleep 7200 &
+[3] 15634
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ pid_nice=$!
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$pid_idle,$pid_nice" -o pid,ni,stat,comm
+    PID  NI STAT COMMAND
+  15620   0 S    sleep
+  15634   5 SN   sleep
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ kill -TERM "$pid_idle" "$pid_cpu" "$pid_nice"
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ wait "$pid_idle" "$pid_cpu" "$pid_nice"; echo "wait_rc=$?"
+[1]   Завершено      sleep 7200
+[2]-  Завершено      yes > /dev/null
+[3]+  Завершено      nice -n 5 sleep 7200
+wait_rc=143
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ jobs -l

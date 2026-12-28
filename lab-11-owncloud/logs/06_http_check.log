@@ -1,0 +1,30 @@
+$ curl -sS -D - http://127.0.0.1:8080/ -o /dev/null
+HTTP/1.1 302 Found
+Server: nginx/1.31.11
+Date: Sun, 27 Dec 2026 08:47:40 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Powered-By: PHP/7.4.33
+Set-Cookie: ocsb6rpxczdg=278c005967b04e7be6f839b93d6a512d; path=/; HttpOnly; SameSite=Strict
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: oc_sessionPassphrase=wWsSj7sOMRHwlKVTW8QjkZT1xiOPgryqSXLmM0NMBkvtkUoLiIyZE4I9O0wBb0dcAA%2FF2ikiGIaUJbiRzrMkx9y%2FuTKajBg6MjeSI2QYaKrpGNQzT6k6gPwLTkujqhgB; expires=Sun, 27-Dec-2026 09:07:40 GMT; Max-Age=1200; path=/; HttpOnly; SameSite=Strict
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-src *; img-src * data: blob:; font-src 'self' data:; media-src *; connect-src *
+X-XSS-Protection: 0
+X-Content-Type-Options: nosniff
+$ curl -sS -L -o /tmp/oc_login.html -w "http=%{http_code} size=%{size_download}\n" http://127.0.0.1:8080/
+http=200 size=10379
+$ grep -o "<title>[^<]*" /tmp/oc_login.html | head -1
+<title>
+$ curl -sS -I http://127.0.0.1:8080/.well-known/caldav
+HTTP/1.1 302 Moved Temporarily
+Location: http://127.0.0.1/remote.php/caldav/
+$ curl -sS -I http://127.0.0.1:8080/.well-known/carddav
+HTTP/1.1 302 Moved Temporarily
+Location: http://127.0.0.1/remote.php/carddav/
+$ curl -sS -u admin:AdminPass123! -X PROPFIND -H "Depth: 1" http://127.0.0.1:8080/remote.php/dav/files/admin/ -o /tmp/dav.xml -w "PROPFIND http=%{http_code}\n"
+PROPFIND http=207 bytes=1835
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns"><d:response><d:href>/remote.php/dav/files/admin/</d:href><d:propstat><d:prop><d:getlastmodified>Sun, 27 Dec 2026 08:47:40 GMT</d:getlastmodified><d:resourcetype><d:collection/></d:r

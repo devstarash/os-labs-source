@@ -1,0 +1,91 @@
+$ sudo rpm -qa | sort > /root/packages-after.txt
+$ sudo diff -u /root/packages-before.txt /root/packages-after.txt | tee /home/snd/labs/lab-03-alt-packages/logs/09_packages.diff
+--- /root/packages-before.txt	2026-12-27 10:50:26.772631088 +0300
++++ /root/packages-after.txt	2026-12-27 11:18:10.063903604 +0300
+@@ -4,6 +4,7 @@
+ acl-2.3.1.0.20.d265-alt1.aarch64
+ acpi-1.7-alt1.aarch64
+ agetty-2.39.2-alt2.aarch64
++alien-8.95.9-alt4.noarch
+ alsa-set-initial-options-1.4-alt1.noarch
+ alsa-topology-conf-1.2.5.1-alt1.noarch
+ alsa-ucm-conf-1.2.10-alt2.noarch
+@@ -171,6 +172,7 @@
+ c2050-0.4-alt1.qa1.aarch64
+ c2070-0.99-alt1.qa2.aarch64
+ cabextract-1.11-alt1.aarch64
++caca-utils-0.99.20.3.1-alt0.3.aarch64
+ ca-certificates-2026.04.22-alt1.noarch
+ ca-certificates-digital.gov.ru-1.3-alt1.noarch
+ catdoc-0.95-alt1.aarch64
+@@ -527,6 +529,7 @@
+ ifrename-29-alt11.aarch64
+ ignition-adw-2.1.2-alt1.noarch
+ iio-sensor-proxy-3.7-alt1.aarch64
++imlib2-1.12.3-alt1.aarch64
+ impression-3.3.0-alt2.aarch64
+ indexhtml-common-0.6.4-alt1.noarch
+ info-7.1-alt1.aarch64
+@@ -662,7 +665,7 @@
+ libburn-1.5.8-alt1.aarch64
+ libbytesize-2.12-alt1.aarch64
+ libbzip3-1.4.0-alt1.aarch64
+-libcaca-0.99-alt23.aarch64
++libcaca-0.99.20.3.1-alt0.3.aarch64
+ libcairo-1.18.2-alt1.1.aarch64
+ libcairo-gobject-1.18.2-alt1.1.aarch64
+ libcairomm-1.14.5-alt1.aarch64
+@@ -914,6 +917,7 @@
+ libical-glib-3.0.20-alt1.aarch64
+ libICE-1.1.1-alt1.aarch64
+ libicu74-7.4.2-alt1.aarch64
++libid3tag-0.16.4-alt1.aarch64
+ libidn2-2.3.8-alt1.aarch64
+ libiec61883-1.2.0-alt1.qa1.aarch64
+ libieee1284-0.2.11-alt3.aarch64
+@@ -1238,6 +1242,7 @@
+ libraptor2-2.0.16-alt1.aarch64
+ librasqal3-0.9.32-alt3.aarch64
+ librav1e-0.7.1-alt1.aarch64
++libraw-0.21.5-alt1.aarch64
+ libraw1394-11-2.1.2-alt1.aarch64
+ librdtk3-3.27.1-alt1.aarch64
+ libreadline8-8.2.10-alt1.aarch64
+@@ -1556,6 +1561,7 @@
+ nautilus-share-common-0.7.5-alt1.noarch
+ ncdu-1.19-alt1.aarch64
+ ncompress-4.2.4.4-alt1.aarch64
++neofetch-7.1.0-alt5.noarch
+ netpbm-10.85.04-alt2.aarch64
+ net-tools-1.60-alt19.aarch64
+ NetworkManager-1.54.4-alt2.aarch64
+@@ -2034,6 +2040,7 @@
+ xdg-user-dirs-0.18-alt2.aarch64
+ xdg-user-dirs-gtk-0.14-alt1.aarch64
+ xdg-utils-1.2.1-alt8.noarch
++xdotool-20160805.1-alt1.aarch64
+ xdpyinfo-1.3.0-alt1.aarch64
+ xf86dga-1.0.3-alt2.aarch64
+ xfreerdp3-3.27.1-alt1.aarch64
+[diff_exit=1]
+$ sudo wc -l /root/packages-before.txt /root/packages-after.txt
+  2095 /root/packages-before.txt
+  2102 /root/packages-after.txt
+  4197 итого
+$ sudo ls -la /root/lab5-backup
+итого 12
+drwxr-xr-x 3 root root 4096 дек 27 10:50 .
+drwx------ 8 root root 4096 дек 27 11:18 ..
+drwxr-xr-x 2 root root 4096 дек 27 09:54 sources.list.d
+$ rpm -q neofetch lab5-demo naps2
+neofetch-7.1.0-alt5.noarch
+neofetch rc=0
+пакет lab5-demo не установлен
+lab5-demo rc=1
+пакет naps2 не установлен
+naps2 rc=1
+$ flatpak --user list | grep -i videolan || echo "VLC flatpak удалён"
+VLC flatpak удалён
+$ uname -r; systemctl is-system-running || true
+6.12.94-6.12-alt1
+running

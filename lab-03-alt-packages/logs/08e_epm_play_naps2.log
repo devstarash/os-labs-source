@@ -1,0 +1,44 @@
+$ epm play naps2
+ 23350K .......... .......... .......... .......... .......... 98% 40.5M 0s
+ 23400K .......... .......... .......... .......... .......... 98% 31.5M 0s
+ 23450K .......... .......... .......... .......... .......... 99% 42.6M 0s
+ 23500K .......... .......... .......... .......... .......... 99% 28.5M 0s
+ 23550K .......... .......... .......... .......... .......... 99% 99.6M 0s
+ 23600K .......... .......... .......... .......... .......... 99% 26.5M 0s
+ 23650K .......... .......... .......... .......... .......... 99% 67.6M 0s
+ 23700K .......... .......... ..........                      100%  465M=1.5s
+
+2026-12-27 11:14:02 (15.8 MB/s) - 'naps2-8.6.1-linux-arm64.rpm' saved [24300247/24300247]
+
+
+Переупаковка /var/tmp/tmp.9ACY1ISsI7/naps2-8.6.1-linux-arm64.rpm в локальный формат rpm (внутри /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir) ...
+ $ fakeroot alien --generate --to-rpm ../naps2-8.6.1-linux-arm64.rpm
+Use of uninitialized value in concatenation (.) or string at /usr/share/perl5/Alien/Package/Rpm.pm line 476, <GETPERMS> line 26.
+ $ /usr/bin/env bash /etc/eepm/repack.d/generic.sh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1-2.spec naps2 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm 
+WARNING: /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.eepm.yaml is missed
+ $ /usr/bin/env bash /etc/eepm/repack.d/naps2.sh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1-2.spec naps2 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm 
+Moving /usr/lib/naps2 to /opt/naps2 ...
+права доступа '/var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1/opt/naps2/naps2' оставлены в виде 0755 (rwxr-xr-x)
+права доступа '/var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1/usr/share/applications/naps2.desktop' оставлены в виде 0644 (rw-r--r--)
+Scanning for required libs soname ...
+  Getting executable requires ...
+  Getting libs requires ...
+ $ estrlist reg_wordexclude  libmscordaccore.so libc.so.6()(64bit) libcurl.so.4()(64bit) libdl.so.2()(64bit) libgcc_s.so.1()(64bit) libgssapi_krb5.so.2()(64bit) libm.so.6()(64bit) libmscordaccore.so()(64bit) libpthread.so.0()(64bit) librt.so.1()(64bit) libstdc++.so.6()(64bit) libz.so.1()(64bit) 
+  Getting internal provides ...
+ $ estrlist reg_wordexclude libdbgshim.so libmscordaccore.so libnaps2_jpeg.so libpdfium.so libsos.so libc.so.6()(64bit) libcurl.so.4()(64bit) libdl.so.2()(64bit) libgcc_s.so.1()(64bit) libgssapi_krb5.so.2()(64bit) libm.so.6()(64bit) libpthread.so.0()(64bit) librt.so.1()(64bit) libstdc++.so.6()(64bit) libz.so.1()(64bit) 
+Requires: libc.so.6()(64bit) libcurl.so.4()(64bit) libdl.so.2()(64bit) libgcc_s.so.1()(64bit) libgssapi_krb5.so.2()(64bit) libm.so.6()(64bit)
+Requires: libpthread.so.0()(64bit) librt.so.1()(64bit) libstdc++.so.6()(64bit) libz.so.1()(64bit)
+ $ /usr/bin/env bash /etc/eepm/repack.d/generic-post.sh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1-2.spec naps2 /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm 
+WARNING: Icon 'com.naps2.Naps2' from desktop file /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1/usr/share/applications/naps2.desktop is not the same as desktop file name.
+ $ /usr/bin/rpmbuild --buildroot /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1 --target aarch64 -bb /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1-2.spec
+предупреждение: absolute symlink: /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-linux-arm64.rpm.tmpdir/naps2-8.6.1/usr/bin/naps2 -> /opt/naps2/naps2
+WARNING: %%% Вы пытаетесь установить пакет /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm, перепакованный из стороннего источника ПО. Используйте на свой страх и риск. %%%
+ $ sudo rpm -Uvh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm
+ $ rpm -Uvh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm
+Подготовка...                           ################################# [100%]
+Обновление / установка...
+1: naps2-100:8.6.1-epm1.repacked.2      ################################# [100%]
+Running /usr/lib/rpm/posttrans-filetriggers
+[exit=0]
+$ rpm -qa | grep -i naps2
+naps2-8.6.1-epm1.repacked.2.aarch64

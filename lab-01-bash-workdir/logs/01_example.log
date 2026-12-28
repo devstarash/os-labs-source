@@ -1,0 +1,16 @@
+$ cd ~/bash-dpo/lab-01
+$ bash example.sh
+Каталог: /home/snd/bash-dpo/lab-01
+Обычных файлов: 2
+Копия совпадает с оригиналом
+[exit=0]
+$ find project -type f -print
+project/data/список узлов.txt
+project/reports/copy.txt
+$ cmp -- "project/data/список узлов.txt" "project/reports/copy.txt"; echo "cmp=$?"
+cmp=0
+$ find project -type d -print | sort
+project
+project/data
+project/reports
+project/src

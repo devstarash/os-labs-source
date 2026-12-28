@@ -1,0 +1,28 @@
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$pid_sleep" -o pid,ppid,stat,etime,time,args
+    PID    PPID STAT     ELAPSED     TIME COMMAND
+  15569   15564 S          00:03 00:00:00 sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ kill -STOP "$pid_sleep"
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+  15569 T    sleep 7200
+
+[1]+  Остановлен    sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ kill -CONT "$pid_sleep"
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+  15569 S    sleep 7200
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ kill -TERM "$pid_sleep"
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ wait "$pid_sleep"; echo "Код ожидания: $?"
+[1]+  Завершено      sleep 7200
+Код ожидания: 143
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ ps -p "$pid_sleep" -o pid,stat,args
+    PID STAT COMMAND
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ test -d "/proc/$pid_sleep" && echo "Есть" || echo "Нет"
+Нет
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ sleep 7200 &
+[1] 15618
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ pid_force=$!
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ kill -KILL "$pid_force"
+[1;32msnd@host-4[0m:[1;34m~/lab-processes[0m$ wait "$pid_force"; echo "Код ожидания: $?"
+[1]+  Убито              sleep 7200
+Код ожидания: 137

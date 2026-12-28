@@ -1,0 +1,300 @@
+$ # Создание пяти дисков-образов по 256M (loop-устройства вместо пяти дисков VirtualBox)
+disk1: /dev/loop0
+disk2: /dev/loop1
+disk3: /dev/loop2
+disk4: /dev/loop3
+disk5: /dev/loop4
+$ sudo fdisk -l /dev/loop0 /dev/loop1 /dev/loop2 /dev/loop3 /dev/loop4
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+
+
+Диск /dev/loop1: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+
+
+Диск /dev/loop2: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+
+
+Диск /dev/loop3: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+
+
+Диск /dev/loop4: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+$ printf 'o\nn\np\n1\n\n\nt\nfd\nw\n' | sudo fdisk /dev/loop0
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0x439a37b4.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0x966d644b.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Выбранный раздел 1
+Hex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux raid autodetect'.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ printf 'o\nn\np\n1\n\n\nt\nfd\nw\n' | sudo fdisk /dev/loop1
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0x88c5beb0.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0xa0c825c5.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Выбранный раздел 1
+Hex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux raid autodetect'.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ printf 'o\nn\np\n1\n\n\nt\nfd\nw\n' | sudo fdisk /dev/loop2
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0xea34ff66.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0x0620909f.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Выбранный раздел 1
+Hex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux raid autodetect'.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ printf 'o\nn\np\n1\n\n\nt\nfd\nw\n' | sudo fdisk /dev/loop3
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0xa12490ea.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0x0e1676b9.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Выбранный раздел 1
+Hex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux raid autodetect'.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ printf 'o\nn\np\n1\n\n\nt\nfd\nw\n' | sudo fdisk /dev/loop4
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0x903481da.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0x5db38824.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Выбранный раздел 1
+Hex code or alias (type L to list all): Тип раздела 'Linux' изменен на 'Linux raid autodetect'.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ sudo fdisk -l (типы разделов fd)
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+/dev/loop0p1               2048 524287  522240   255M            fd Автоопределение Linux raid
+Диск /dev/loop1: 256 MiB, 268435456 байт, 524288 секторов
+/dev/loop1p1               2048 524287  522240   255M            fd Автоопределение Linux raid
+Диск /dev/loop2: 256 MiB, 268435456 байт, 524288 секторов
+/dev/loop2p1               2048 524287  522240   255M            fd Автоопределение Linux raid
+Диск /dev/loop3: 256 MiB, 268435456 байт, 524288 секторов
+/dev/loop3p1               2048 524287  522240   255M            fd Автоопределение Linux raid
+Диск /dev/loop4: 256 MiB, 268435456 байт, 524288 секторов
+/dev/loop4p1               2048 524287  522240   255M            fd Автоопределение Linux raid
+$ sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/loop0p1 /dev/loop1p1
+To optimalize recovery speed, it is recommended to enable write-indent bitmap, do you want to enable it now? [y/N]? mdadm: Note: this array has metadata at the start and
+    may not be suitable as a boot device.  If you plan to
+    store '/boot' on this device please ensure that
+    your boot-loader understands md/v1.x metadata, or use
+    --metadata=0.90
+Continue creating array [y/N]? mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md0 started.
+$ sudo mdadm --create /dev/md1 --level=5 --raid-devices=3 /dev/loop2p1 /dev/loop3p1 /dev/loop4p1
+To optimalize recovery speed, it is recommended to enable write-indent bitmap, do you want to enable it now? [y/N]? mdadm: Defaulting to version 1.2 metadata
+mdadm: array /dev/md1 started.
+$ cat /proc/mdstat
+Personalities : [raid6] [raid5] [raid4] [raid1] 
+md1 : active raid5 loop4p1[3] loop3p1[1] loop2p1[0]
+      518144 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+md0 : active raid1 loop1p1[1] loop0p1[0]
+      260096 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+unused devices: <none>
+$ sudo mdadm --detail /dev/md0 | head -25; sudo mdadm --detail /dev/md1 | head -25
+/dev/md0:
+           Version : 1.2
+     Creation Time : Sun Dec 27 11:32:53 2026
+        Raid Level : raid1
+        Array Size : 260096 (254.00 MiB 266.34 MB)
+     Used Dev Size : 260096 (254.00 MiB 266.34 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+     Intent Bitmap : Internal
+
+       Update Time : Sun Dec 27 11:32:55 2026
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : bitmap
+
+              Name : host-4:0  (local to host host-4)
+              UUID : 602ebd93:09ed78f6:619c8d36:4fbc6ae0
+            Events : 17
+
+/dev/md1:
+           Version : 1.2
+     Creation Time : Sun Dec 27 11:32:54 2026
+        Raid Level : raid5
+        Array Size : 518144 (506.00 MiB 530.58 MB)
+     Used Dev Size : 259072 (253.00 MiB 265.29 MB)
+      Raid Devices : 3
+     Total Devices : 3
+       Persistence : Superblock is persistent
+
+     Intent Bitmap : Internal
+
+       Update Time : Sun Dec 27 11:32:55 2026
+             State : clean 
+    Active Devices : 3
+   Working Devices : 3
+    Failed Devices : 0
+     Spare Devices : 0
+
+            Layout : left-symmetric
+        Chunk Size : 512K
+
+Consistency Policy : bitmap
+
+              Name : host-4:1  (local to host host-4)
+$ sudo mkfs.ext4 -F /dev/md0; sudo mkfs.ext4 -F /dev/md1
+Superblock backups stored on blocks: 
+	8193, 24577, 40961, 57345, 73729, 204801, 221185
+
+Allocating group tables:  0/32     done                            
+Writing inode tables:  0/32     done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information:  0/32     done
+
+Superblock backups stored on blocks: 
+	8193, 24577, 40961, 57345, 73729, 204801, 221185, 401409
+
+Allocating group tables:  0/64     done                            
+Writing inode tables:  0/64     done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information:  0/64     done
+
+$ df -h /mnt/my_raid1 /mnt/my_raid5
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/md0           233M          78K  216M            1% /mnt/my_raid1
+/dev/md1           464M         141K  435M            1% /mnt/my_raid5
+$ sudo blkid /dev/md0 /dev/md1
+/dev/md0: UUID="cd37478d-1901-450a-b3d1-d1599ee2c159" BLOCK_SIZE="1024" TYPE="ext4"
+/dev/md1: UUID="076e9219-94f8-458f-ae96-daead18cafcd" BLOCK_SIZE="1024" TYPE="ext4"
+$ echo "UUID=cd37478d-1901-450a-b3d1-d1599ee2c159  /mnt/my_raid1  ext4  defaults  0  2" | sudo tee -a /etc/fstab
+$ echo "UUID=076e9219-94f8-458f-ae96-daead18cafcd  /mnt/my_raid5  ext4  defaults  0  2" | sudo tee -a /etc/fstab
+$ tail -n 4 /etc/fstab
+UUID=4630-1CFF	/boot/efi	vfat	umask=0,quiet,showexec,iocharset=utf8,codepage=866	1	2
+UUID=559712c1-44ee-4161-95f3-1df932328513	swap	swap	defaults	0	0
+UUID=cd37478d-1901-450a-b3d1-d1599ee2c159  /mnt/my_raid1  ext4  defaults  0  2
+UUID=076e9219-94f8-458f-ae96-daead18cafcd  /mnt/my_raid5  ext4  defaults  0  2
+$ sudo umount /mnt/my_raid1 /mnt/my_raid5; sudo mount -a
+$ findmnt /mnt/my_raid1 /mnt/my_raid5; sudo findmnt --verify
+Success, no errors or warnings detected
+$ df -h /mnt/my_raid1 /mnt/my_raid5; cat /proc/mdstat
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/md0           233M          78K  216M            1% /mnt/my_raid1
+/dev/md1           464M         141K  435M            1% /mnt/my_raid5
+Personalities : [raid6] [raid5] [raid4] [raid1] 
+md1 : active raid5 loop4p1[3] loop3p1[1] loop2p1[0]
+      518144 blocks super 1.2 level 5, 512k chunk, algorithm 2 [3/3] [UUU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+md0 : active raid1 loop1p1[1] loop0p1[0]
+      260096 blocks super 1.2 [2/2] [UU]
+      bitmap: 1/1 pages [4KB], 65536KB chunk
+
+unused devices: <none>
+$ sudo cat /mnt/my_raid1/test.txt; sudo cat /mnt/my_raid5/test.txt
+RAID1 test Вс 27 дек 2026 11:32:56 MSK
+RAID5 test Вс 27 дек 2026 11:32:56 MSK

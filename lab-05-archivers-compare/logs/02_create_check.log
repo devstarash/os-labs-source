@@ -1,0 +1,108 @@
+=== time-create файлы ===
+Формат: tar.bz2
+Создание: 1.71 с
+Пользовательское CPU: 1.64 с
+Системное CPU: 0.08 с
+Максимальная память: 7572 КБ
+Формат: tar.gz
+Создание: 0.37 с
+Пользовательское CPU: 0.34 с
+Системное CPU: 0.03 с
+Максимальная память: 4792 КБ
+Формат: tar
+Создание: 0.00 с
+Пользовательское CPU: 0.00 с
+Системное CPU: 0.00 с
+Максимальная память: 4928 КБ
+Формат: tar.xz
+Создание: 3.74 с
+Пользовательское CPU: 3.58 с
+Системное CPU: 0.19 с
+Максимальная память: 99172 КБ
+Формат: zip
+Создание: 0.33 с
+Пользовательское CPU: 0.31 с
+Системное CPU: 0.01 с
+Максимальная память: 2144 КБ
+Формат: tar.zst
+Создание: 0.02 с
+Пользовательское CPU: 0.01 с
+Системное CPU: 0.02 с
+Максимальная память: 28348 КБ
+=== размеры (ls -lh) ===
+-rw-r--r-- 1 snd snd 12M дек 27 11:22 archives/test-data.tar
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data.tar.bz2
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data.tar.gz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data.tar.xz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data.tar.zst
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data.zip
+=== проверка целостности контейнеров ===
+gzip -t: OK (rc=0)
+bzip2 -t: OK (rc=0)
+xz -t: OK (rc=0)
+No errors detected in compressed data of archives/test-data.zip.
+unzip -t: OK (rc=0)
+archives/test-data.tar.zst: 12400640 bytes 
+zstd -t: OK (rc=0)
+=== список содержимого (первые 8 строк каждого) ===
+--- tar -tf ---
+source/
+source/nested/
+source/nested/link-to-document_1.txt
+source/nested/level1/
+source/nested/level1/level2/
+source/nested/level1/level2/deep-file.txt
+source/logs/
+source/logs/application_18.log
+--- tar -tzf ---
+source/
+source/nested/
+source/nested/link-to-document_1.txt
+source/nested/level1/
+source/nested/level1/level2/
+source/nested/level1/level2/deep-file.txt
+source/logs/
+source/logs/application_18.log
+--- tar -tjf ---
+source/
+source/nested/
+source/nested/link-to-document_1.txt
+source/nested/level1/
+source/nested/level1/level2/
+source/nested/level1/level2/deep-file.txt
+source/logs/
+source/logs/application_18.log
+--- tar -tJf ---
+source/
+source/nested/
+source/nested/link-to-document_1.txt
+source/nested/level1/
+source/nested/level1/level2/
+source/nested/level1/level2/deep-file.txt
+source/logs/
+source/logs/application_18.log
+--- unzip -l ---
+Archive:  archives/test-data.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-27 11:21   source/
+        0  2026-12-27 11:22   source/nested/
+      413  2026-12-27 11:21   source/nested/link-to-document_1.txt
+        0  2026-12-27 11:21   source/nested/level1/
+        0  2026-12-27 11:22   source/nested/level1/level2/
+       74  2026-12-27 11:22   source/nested/level1/level2/deep-file.txt
+        0  2026-12-27 11:21   source/logs/
+    83893  2026-12-27 11:21   source/logs/application_18.log
+    83893  2026-12-27 11:21   source/logs/application_7.log
+--- tar --zstd -tf ---
+source/
+source/nested/
+source/nested/link-to-document_1.txt
+source/nested/level1/
+source/nested/level1/level2/
+source/nested/level1/level2/deep-file.txt
+source/logs/
+source/logs/application_18.log
+=== права private.txt и symlink в tar -tvf ===
+lrwxrwxrwx snd/snd           0 2026-12-27 11:22 source/nested/link-to-document_1.txt -> ../documents/document_1.txt
+-rw-r----- snd/snd          69 2026-12-27 11:22 source/documents/private.txt

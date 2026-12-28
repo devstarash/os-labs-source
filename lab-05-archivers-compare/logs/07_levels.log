@@ -1,0 +1,38 @@
+=== Размеры архивов дополнительных уровней ===
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-fast.tar.gz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-fast.tar.xz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-fast.tar.zst
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-max.tar.gz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-max.tar.xz
+-rw-r--r-- 1 snd snd 11M дек 27 11:22 archives/test-data-max.tar.zst
+=== Время создания уровней ===
+--- time-level-gzip-1.txt ---
+Время: 0.35 с
+Пользовательское CPU: 0.32 с
+Системное CPU: 0.03 с
+Память: 5136 КБ
+--- time-level-gzip-9.txt ---
+Время: 0.37 с
+Пользовательское CPU: 0.35 с
+Системное CPU: 0.03 с
+Память: 5144 КБ
+--- time-level-xz-0.txt ---
+Время: 1.52 с
+Пользовательское CPU: 1.45 с
+Системное CPU: 0.09 с
+Память: 6480 КБ
+--- time-level-xz-9.txt ---
+Время: 2.66 с
+Пользовательское CPU: 2.51 с
+Системное CPU: 0.17 с
+Память: 180544 КБ
+--- time-level-zstd-19.txt ---
+Время: 2.02 с
+Пользовательское CPU: 1.95 с
+Системное CPU: 0.08 с
+Память: 109008 КБ
+--- time-level-zstd-1.txt ---
+Время: 0.01 с
+Пользовательское CPU: 0.01 с
+Системное CPU: 0.02 с
+Память: 15876 КБ

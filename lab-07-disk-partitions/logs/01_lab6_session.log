@@ -1,0 +1,90 @@
+$ # Подготовка образа виртуального диска (вместо добавления диска в UTM)
+truncate -s 256M /home/snd/labs/lab-07-disk-partitions/work/disk1.img
+sudo losetup -f --show /home/snd/labs/lab-07-disk-partitions/work/disk1.img -> /dev/loop0
+$ sudo fdisk -l /dev/loop0
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+$ printf "o\nn\np\n1\n\n\nw\n" | sudo fdisk /dev/loop0
+
+Добро пожаловать в fdisk (util-linux 2.39.2).
+Изменения останутся только в памяти до тех пор, пока вы не решите записать их.
+Будьте внимательны, используя команду write.
+
+Устройство не содержит стандартной таблицы разделов.
+Created a new DOS (MBR) disklabel with disk identifier 0x50af84fc.
+
+Команда (m для справки): Created a new DOS (MBR) disklabel with disk identifier 0xe7a49f31.
+
+Команда (m для справки): Тип раздела
+   p   основной (0 primary, 0 extended, 4 free)
+   e   расширенный (контейнер для логических разделов)
+Выберите (по умолчанию - p):Номер раздела (1-4, default 1): Первый сектор (2048-524287, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-524287, default 524287): 
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+$ sudo fdisk -l /dev/loop0
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: dos
+Идентификатор диска: 0xe7a49f31
+
+Устр-во      Загрузочный начало  Конец Секторы Размер Идентификатор Тип
+/dev/loop0p1               2048 524287  522240   255M            83 Linux
+$ ls -l /dev/loop0p1
+brw-rw---- 1 root disk 259, 1 дек 27 11:29 /dev/loop0p1
+$ sudo mkfs.ext4 -F /dev/loop0p1
+mke2fs 1.47.1 (20-May-2024)
+Discarding device blocks:      0/261120             done                            
+Creating filesystem with 261120 1k blocks and 65280 inodes
+Filesystem UUID: 9abb3717-af81-4df6-9fde-27414ba213df
+Superblock backups stored on blocks: 
+	8193, 24577, 40961, 57345, 73729, 204801, 221185
+
+Allocating group tables:  0/32     done                            
+Writing inode tables:  0/32     done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information:  0/32     done
+
+$ sudo mkdir -p /mnt/mydisk
+$ sudo mount /dev/loop0p1 /mnt/mydisk
+$ echo "Учебный файл ЛР6 $(date)" | sudo tee /mnt/mydisk/test.txt
+$ df -h /mnt/mydisk
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/loop0p1       233M          78K  217M            1% /mnt/mydisk
+$ ls -la /mnt/mydisk
+итого 18
+drwxr-xr-x 3 root root  1024 дек 27 11:29 .
+drwxr-xr-x 3 root root  4096 дек 27 11:29 ..
+drwx------ 2 root root 12288 дек 27 11:29 lost+found
+-rw-r--r-- 1 root root    63 дек 27 11:29 test.txt
+$ sudo blkid /dev/loop0p1
+/dev/loop0p1: UUID="9abb3717-af81-4df6-9fde-27414ba213df" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="e7a49f31-01"
+$ sudo blkid -s UUID -o value /dev/loop0p1
+9abb3717-af81-4df6-9fde-27414ba213df
+UUID раздела: 9abb3717-af81-4df6-9fde-27414ba213df
+$ echo 'UUID=9abb3717-af81-4df6-9fde-27414ba213df  /mnt/mydisk  ext4  defaults  0  2' | sudo tee -a /etc/fstab
+$ tail -n 3 /etc/fstab
+UUID=4630-1CFF	/boot/efi	vfat	umask=0,quiet,showexec,iocharset=utf8,codepage=866	1	2
+UUID=559712c1-44ee-4161-95f3-1df932328513	swap	swap	defaults	0	0
+UUID=9abb3717-af81-4df6-9fde-27414ba213df  /mnt/mydisk  ext4  defaults  0  2
+$ sudo umount /mnt/mydisk
+$ sudo mount -a   # проверка автоподключения по fstab (эмуляция этапа загрузки)
+$ findmnt /mnt/mydisk
+TARGET      SOURCE       FSTYPE OPTIONS
+/mnt/mydisk /dev/loop0p1 ext4   rw,relatime
+$ sudo findmnt --verify
+Success, no errors or warnings detected
+$ df -h /mnt/mydisk
+Файловая система Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/loop0p1       233M          78K  217M            1% /mnt/mydisk
+$ sudo cat /mnt/mydisk/test.txt
+Учебный файл ЛР6 Вс 27 дек 2026 11:29:52 MSK

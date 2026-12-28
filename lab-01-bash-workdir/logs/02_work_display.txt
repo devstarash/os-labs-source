@@ -1,0 +1,16 @@
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ bash -n work.sh
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ bash work.sh
+Каталог: /home/snd/bash-dpo/lab-01
+Обычных файлов: 4
+Пара 1 (список узлов.txt): Копия совпадает с оригиналом
+Пара 2 (список серверов 2.txt): Копия совпадает с оригиналом
+Проверено пар: 2
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ find project -type f -print | sort
+project/data/список серверов 2.txt
+project/data/список узлов.txt
+project/reports/copy2.txt
+project/reports/copy.txt
+[1;32msnd@host-4[0m:[1;34m~/bash-dpo/lab-01[0m$ find project -type f | wc -l
+4

@@ -1,0 +1,37 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ epm search gparted
+ $ apt-cache search -- gparted | grep -E -i  -- "(gparted)"
+gparted - GParted Partition Editor
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ epm info gparted
+ $ rpm -qi gparted
+Name        : gparted
+Version     : 1.8.0
+Release     : alt1
+DistTag     : p11+406397.100.2.1
+Architecture: aarch64
+Install Date: Вс 27 дек 2026 09:50:33
+Group       : System/Configuration/Hardware
+Size        : 8311361
+License     : GPL-2.0-or-later
+Signature   : RSA/SHA512, Чт 29 янв 2026 00:21:39, Key ID e1130f0e925e1ff4
+Source RPM  : gparted-1.8.0-alt1.src.rpm
+Build Date  : Чт 29 янв 2026 00:21:27
+Build Host  : aris-p11.hasher.altlinux.org
+Relocations : (not relocatable)
+Packager    : Yuri N. Sedunov <aris@altlinux.org>
+Vendor      : ALT Linux Team
+URL         : http://gparted.sourceforge.net/
+Summary     : Редактор разделов GParted
+Description :
+GParted - GParted Partition Editor. Он использует libparted для
+обнаружения и манипуляций с устройствами и таблицами разделов, а также
+...
+WARNING: %%% Вы пытаетесь установить пакет /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm, перепакованный из стороннего источника ПО. Используйте на свой страх и риск. %%%
+ $ sudo rpm -Uvh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm
+ $ rpm -Uvh /var/tmp/tmp.kz1OnkwvNL/naps2-8.6.1-epm1.repacked.2.aarch64.rpm
+Подготовка...                           ################################# [100%]
+Обновление / установка...
+1: naps2-100:8.6.1-epm1.repacked.2      ################################# [100%]
+Running /usr/lib/rpm/posttrans-filetriggers
+[33m[exit=0][0m
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-03-alt-packages[0m$ rpm -qa | grep -i naps2
+naps2-8.6.1-epm1.repacked.2.aarch64

@@ -1,0 +1,20 @@
+ Network compose_owncloud-net Creating 
+ Volume compose_db_data Creating 
+ Volume compose_db_data Created 
+ Network compose_owncloud-net Created 
+ Container oc-db Creating 
+ Container oc-db Created 
+ Container oc-php Creating 
+ Container oc-php Created 
+ Container oc-nginx Creating 
+ Container oc-nginx Created 
+ Container oc-db Starting 
+ Container oc-db Started 
+ Container oc-php Starting 
+ Container oc-php Started 
+ Container oc-nginx Starting 
+ Container oc-nginx Started 
+NAME       IMAGE          COMMAND                  SERVICE   CREATED          STATUS          PORTS
+oc-db      mariadb:10.6   "docker-entrypoint.s…"   db        13 seconds ago   Up 12 seconds   3306/tcp
+oc-nginx   nginx:alpine   "/docker-entrypoint.…"   web       13 seconds ago   Up 12 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+oc-php     compose-php    "docker-php-entrypoi…"   php       13 seconds ago   Up 12 seconds   9000/tcp

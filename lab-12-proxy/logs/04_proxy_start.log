@@ -1,0 +1,25 @@
+$ cat scripts/3proxy.cfg
+nscache 65536
+timeouts 1 5 30 60 180 1800 15 60
+auth none
+log
+proxy -p8001
+$ ps aux | grep "[3]proxy"
+snd        76742  0.8  0.1 1055156 5076 ?        Sl   11:49   0:01 3proxy -c /home/snd/labs/lab-12-proxy/scripts/3proxy.cfg
+snd        76992  0.0  0.1   6928  5220 ?        S    11:53   0:00 /bin/bash -c L=/home/snd/labs/lab-12-proxy; pkill -x chromium 2>/dev/null || true python3 - <<'EOF' from PIL import Image im=Image.open('/tmp/proxy_browser.png'); im.crop((215,70,1235,795)).save('/home/snd/labs/lab-12-proxy/screenshots/02_browser_proxy.png') EOF # logs for display { echo '$ cat scripts/3proxy.cfg' cat $L/scripts/3proxy.cfg echo '$ ps aux | grep "[3]proxy"' ps aux | grep '[3]proxy' | head -3 echo '$ ss -ltnp | grep 8001' ss -ltnp 2>/dev/null | grep 8001 echo '$ curl -sS https://ifconfig.me/ip   # напрямую' curl -sS -m 10 https://ifconfig.me/ip; echo echo '$ curl -sS -x http://127.0.0.1:8001 https://ifconfig.me/ip   # через 3proxy' curl -sS -m 15 -x http://127.0.0.1:8001 https://ifconfig.me/ip; echo echo '$ curl -sS -x http://127.0.0.1:8001 -I http://example.com/ | head -3' curl -sS -m 15 -x http://127.0.0.1:8001 -I http://example.com/ 2>&1 | head -3 echo '$ tail -n 5 logs/console.log' tail -n 5 $L/logs/console.log } > $L/logs/04_proxy_start.log 2>&1 python3 - <<'EOF' L='/home/snd/labs/lab-12-proxy' def col(lines):     out=[]     for ln in lines:         if ln.startswith('$ '):             out.append("\x1b[1;32msnd@host-4\033[0m:\x1b[1;34m~/labs/lab-12-proxy\033[0m$ "+ln[2:])         elif 'CONNECT' in ln or 'HTTP/1.1 200' in ln or '31.44.244.19' in ln or 'размер' in ln or '58' in ln and 'owncloud' in ln:             out.append("\x1b[32m"+ln+"\033[0m")         elif 'timed out' in ln or '(28)' in ln or 'Сеть недоступна' in ln:             out.append("\x1b[31m"+ln+"\033[0m")         else: out.append(ln)     return '\n'.join(out)+'\n' s=open(f'{L}/logs/04_proxy_start.log').read().splitlines() open(f'{L}/logs/01_display.txt','w').write(col(s[:30])) # target fail display t=open(f'{L}/logs/01_target_url.log').read().splitlines() sel=[x for x in t if x.startswith('$ ') or 'Connection timed out' in x or 'connect to' in x or 'HTTP/1.0 200 Connection' in x or 'CONNECT tunnel' in x or 'exit=' in x] # console line for teleguide con=[x for x in open(f'{L}/logs/console.log').read().splitlines() if 'download.teleguide.su' in x] sel += ['', '$ tail logs/console.log | grep teleguide'] + con open(f'{L}/logs/03_display.txt','w').write(col(sel[:32])) # alt download display dl=open(f'{L}/logs/02_download_proxy.log').read().splitlines() sp=open(f'{L}/logs/03_speed_compare.log').read().splitlines() con2=[x for x in open(f'{L}/logs/console.log').read().splitlines() if 'download.owncloud.com' in x] lines=['$ curl -sS -x http://127.0.0.1:8001 https://download.owncloud.com/server/stable/owncloud-10.13.2.tar.bz2 -o downloads/owncloud-10.13.2.tar.bz2']+dl+['','$ сравнение скорости (direct/proxy через /dev/null)']+sp+['','$ grep download.owncloud.com logs/console.log']+con2[-2:] open(f'{L}/logs/04_download_display.txt','w').write(col(lines[:36])) EOF /home/snd/labs/tools/make_shot.sh $L/screenshots/01_proxy_start.png "Прокси 3proxy: конфигурация, порт 8001, IP через прокси, лог" $L/logs/01_display.txt /home/snd/labs/tools/make_shot.sh $L/screenshots/03_target_url.png "Проверка целевого URL download.teleguide.su: таймаут напрямую и через прокси" $L/logs/03_display.txt /home/snd/labs/tools/make_shot.sh $L/screenshots/04_download_proxy.png "Загрузка файла через 3proxy, сравнение скорости и записи лога прокси" $L/logs/04_download_display.txt ls -la $L/screenshots
+$ ss -ltnp | grep 8001
+LISTEN 0      7            0.0.0.0:8001       0.0.0.0:*    users:(("3proxy",pid=76742,fd=4)) 
+$ curl -sS https://ifconfig.me/ip   # напрямую
+31.44.244.19
+$ curl -sS -x http://127.0.0.1:8001 https://ifconfig.me/ip   # через 3proxy
+31.44.244.19
+$ curl -sS -x http://127.0.0.1:8001 -I http://example.com/ | head -3
+HTTP/1.1 200 OK
+Date: Sun, 27 Dec 2026 08:53:08 GMT
+Content-Type: text/html; charset=utf-8
+$ tail -n 5 logs/console.log
+261227085306.984 8001 00000 - 127.0.0.1:47970 108.177.14.188:5228 814 5820 0 CONNECT mtalk.google.com:5228 HTTP/1.1
+261227085306.984 8001 00000 - 127.0.0.1:48018 172.217.117.4:443 2232 6352 0 CONNECT optimizationguide-pa.googleapis.com:443 HTTP/1.1
+261227085306.984 8001 00000 - 127.0.0.1:48012 172.253.152.113:443 1509 7216 0 CONNECT android.clients.google.com:443 HTTP/1.1
+261227085308.072 8001 00000 - 127.0.0.1:60152 34.160.111.145:443 758 5665 0 CONNECT ifconfig.me:443 HTTP/1.1
+261227085308.264 8001 00000 - 127.0.0.1:60162 8.47.69.1:80 205 319 0 HEAD http://example.com/ HTTP/1.1

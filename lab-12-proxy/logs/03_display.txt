@@ -1,0 +1,14 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ curl -v --max-time 25 https://download.teleguide.su/download/new3/xmltv.xml.gz -o /tmp/xmltv_direct.gz
+[31m* connect to 2606:4700:3034::6815:473e port 443 from :: port 0 failed: Сеть недоступна[0m
+[31m* Connection timed out after 25002 milliseconds[0m
+[31mcurl: (28) Connection timed out after 25002 milliseconds[0m
+[exit=28]
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ curl -v --max-time 25 -x http://127.0.0.1:8001 https://download.teleguide.su/download/new3/xmltv.xml.gz -o /tmp/xmltv_proxy.gz
+< HTTP/1.0 200 Connection established
+[32m* CONNECT tunnel established, response 200[0m
+[31m* Connection timed out after 25006 milliseconds[0m
+[31mcurl: (28) Connection timed out after 25006 milliseconds[0m
+[exit=28]
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-12-proxy[0m$ tail logs/console.log | grep teleguide
+[32m261227085046.474 8001 00000 - 127.0.0.1:53622 172.67.169.254:443 423 0 0 CONNECT download.teleguide.su:443 HTTP/1.1[0m

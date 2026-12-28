@@ -1,0 +1,29 @@
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ # Подготовка образа виртуального диска (вместо добавления диска в UTM)
+truncate -s 256M /home/snd/labs/lab-07-disk-partitions/work/disk1.img
+sudo losetup -f --show /home/snd/labs/lab-07-disk-partitions/work/disk1.img -> /dev/loop0
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo fdisk -l /dev/loop0
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+...
+Создан новый раздел 1 с типом 'Linux' и размером 255 MiB.
+
+Команда (m для справки): Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Перечитывание таблицы разделов не удалось.: Недопустимый аргумент
+
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ sudo fdisk -l /dev/loop0
+Диск /dev/loop0: 256 MiB, 268435456 байт, 524288 секторов
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: dos
+Идентификатор диска: 0xe7a49f31
+
+Устр-во      Загрузочный начало  Конец Секторы Размер Идентификатор Тип
+/dev/loop0p1               2048 524287  522240   255M            83 Linux
+[1;32msnd@host-4[0m:[1;34m~/labs/lab-07-disk-partitions[0m$ ls -l /dev/loop0p1
+brw-rw---- 1 root disk 259, 1 дек 27 11:29 /dev/loop0p1

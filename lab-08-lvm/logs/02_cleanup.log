@@ -1,0 +1,6 @@
+  Logical volume "my_lv" successfully removed.
+  Volume group "my_vg" successfully removed
+  Labels on physical volume "/dev/loop0p1" successfully wiped.
+  Labels on physical volume "/dev/loop1p1" successfully wiped.
+--- итог очистки ---
+fstab: запись my_lv удалена
