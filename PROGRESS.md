@@ -71,3 +71,5 @@
 - 11. OwnCloud: все 10 скриншотов заменены новыми простыми; используются `ls`, `cat`, `nano` для конфигурации NGINX, `php -v`, `php -m`, интерактивный `mariadb` с `SHOW DATABASES;`, `occ`, `curl` с краткими кодами/редиректами, `nginx -t`, `curl -I ... PROPFIND`, браузер Chromium; убраны `grep`, `head`, конвейеры.
 - Предыдущая версия архива сохранена: `/home/snd/labs/previous_versions/29122026result_before_simplify_step3.zip`.
 - Новый архив: `/home/snd/labs/29122026result.zip` (12 DOCX, 157 встроенных изображений).
+
+Итоговый архив переименован: `/home/snd/labs/os-labs-completed-reports-2026-12-29.zip` (12 DOCX, 157 встроенных изображений). Старый вариант имени сохранён в `previous_versions/29122026result_before_rename.zip`. Архив и обновлённый PROGRESS.md отправлены в GitHub-репозиторий `devstarash/os-labs-source`.
